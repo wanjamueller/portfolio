@@ -32,17 +32,12 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
-
-    a {
-      background: none;
-      color: $off-white;
-
-      @include button;
-    }
   }
 
   // ---------- "Hello World" button ----------
   .hello {
+    color: $off-white;
+    @include button;
     position: relative;
     align-self: start;
     background: linear-gradient($blue, $blue) no-repeat center / 0% 100%;
@@ -140,8 +135,10 @@
   // ---------- "Get in Touch" ----------
   .touch {
     align-self: end;
-
-    @include orangeButton;
+    color: $off-white;
+    background: none;
+    @include button;
+    @include orangeButton; // hover now beats the base: (0,5,0) vs (0,4,0)
   }
 
   // ---------- Polaroid ----------
