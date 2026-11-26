@@ -147,7 +147,7 @@
   // ---------- Polaroid ----------
   .photo {
     position: absolute;
-    top: calc(var(--title) * -0.25); // ≈ -32px at 128px
+    top: calc(var(--title) * -0.5); // ≈ -32px at 128px
     right: calc(var(--title) * 0.12); // ≈ 16px from the block's right edge
     width: calc(var(--title) * 1.59); // 203px at 128px (Figma)
     margin: 0;
@@ -187,6 +187,7 @@
     .smiley {
       display: inline-grid;
       vertical-align: bottom; // same baseline as the name
+      font: inherit;
 
       > span {
         grid-area: 1 / 1; // both smileys share one cell
