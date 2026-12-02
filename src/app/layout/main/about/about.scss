@@ -149,3 +149,41 @@
     clip-path: inset(0 100% 0 0); // gone for 1s
   }
 }
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .about-wrapper {
+    flex-direction: column-reverse; // text first, snippets below (HTML order stays the same)
+    padding: 88px 16px;
+    gap: 40px;
+    scroll-margin-top: 64px; // mobile header height
+
+    .about-me,
+    .about-snippets {
+      width: 100%;
+      max-width: 560px; // on tablets it doesn't stretch across the whole screen
+    }
+
+    .about-me {
+      gap: 32px;
+
+      h4 {
+        font-size: 1.125rem;
+      } // 18px
+      h2 {
+        font-size: 3rem;
+      } // 48px
+      p {
+        font-size: 1.125rem;
+      } // 18px
+    }
+
+    .about-snippets .details {
+      p {
+        font-size: clamp(1rem, 5.8cqw, 1.5rem);
+      } // 20px at 343px, 16.7px at 288px
+      .icon {
+        height: 11.7cqw;
+      } // 40px at 343px, 34px at 288px
+    }
+  }
+}
