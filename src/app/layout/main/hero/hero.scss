@@ -1,289 +1,315 @@
 @use '../../../../../public/assets/styles/base/' as *;
 
+// =========================================================
+// HERO WRAPPER: one screen tall, background, side gutters
+// =========================================================
 .hero-wrapper {
   position: relative;
   width: 100%;
-  height: clamp(700px, calc(100vw * 900 / 1440), 1100px);
+  height: clamp(700px, 100svh, 1100px); // one screen tall, within sensible limits
+  padding-inline: max(72px, calc(50% - 660px)); // 72px gutter, centered 1320px from 1464px up
   background-image: url(../../../../../public/assets/img/01_backgrounds/01_hero.webp);
-  background-size: cover; /* fills width AND height, crops overflow */
-  background-position: bottom center;
+  background-size: cover; // fills width AND height, crops overflow
+  background-position: bottom center; // the torn edge always stays at the bottom
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 100px; // height of the desktop header
 
   .hero-content {
     width: 100%;
-    padding: 0px 72px;
+  }
 
-    .photo {
-      position: absolute;
-      top: 170px;
-      right: 22%;
-      margin: 0;
-      transform: rotate(10deg);
+  // =========================================================
+  // TEXT BLOCK: everything scales with ONE variable (--title)
+  // =========================================================
+  .hero-main {
+    --title: clamp(4rem, -0.5714rem + 9.5238vw, 8rem); // 64px → 128px
+    position: relative; // the polaroid is positioned against this block
+    width: calc(var(--title) * 6.75); // 864px at 128px = Figma "Title + photo"
+    margin-inline: auto; // centered
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
 
-      img {
-        width: clamp(6.25rem, -1.1071rem + 15.3274vw, 12.6875rem);
-        display: block; // removes the small gap under inline images
+  // ---------- "Hello World" button ----------
+  .hello {
+    color: $off-white;
+    @include button;
+    position: relative;
+    align-self: start;
+    background: linear-gradient($blue, $blue) no-repeat center / 0% 100%;
+    transition: background-size 0.1s ease;
+
+    .swap {
+      display: inline-grid; // both texts share one cell, stacked
+      overflow: hidden; // hides the text that's slid out
+      max-width: 96px;
+      transition: max-width 0.3s ease;
+
+      span {
+        grid-area: 1 / 1;
+        justify-self: start;
+        white-space: nowrap;
+        transition: opacity 0.3s ease;
       }
 
-      .photo__frame {
-        position: relative;
-        z-index: 1; // frame on top of the photo
-        display: block;
-        width: clamp(6.25rem, -1.1071rem + 15.3274vw, 12.6875rem);
-      }
-
-      .photo__pic {
-        position: absolute;
-        top: 7%; // tweak these 4 values
-        left: 8%; // until the photo fills
-        width: 84%; // the frame's window
-        height: 72%;
-        object-fit: cover;
-        filter: grayscale(1);
-        transition: filter 0.6s ease;
-      }
-
-      figcaption {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 6%; // adjust until it sits centered in the white strip
-        text-align: center;
-        font-family: 'Kalam', cursive;
-        font-weight: 700;
-        font-size: 1.5rem;
-        font-size: clamp(0.875rem, 1.6vw, 1.5rem); // scales with the image width
-        line-height: 1;
-        z-index: 2;
-      }
-
-      .smiley {
-        display: inline-grid;
-        vertical-align: bottom; // keeps the smiley on the same baseline as the name
-
-        > span {
-          grid-area: 1 / 1; // both smileys share one cell
-        }
-      }
-
-      .smiley__old {
-        font-size: 1.5rem;
-        font-family: 'Kalam', cursive;
-        font-weight: 700;
-        clip-path: inset(0 0 0 0);
-      }
-
-      .smiley__new {
-        font-size: 1.5rem;
-        font-family: 'Kalam', cursive;
-        font-weight: 700;
-        clip-path: inset(0 100% 0 0); // hidden, cut from the right
-      }
-
-      &:hover {
-        img {
-          filter: grayscale(0);
-        }
-        .smiley__old {
-          clip-path: inset(0 0 0 100%);
-        } // wiped out
-        .smiley__new {
-          clip-path: inset(0 0 0 0);
-        } // "written" in
+      .swap__hover {
+        opacity: 0;
       }
     }
 
-    .hero-main {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      padding-inline: 150px;
+    .hello-icon {
+      position: absolute;
+      top: -30px;
+      right: -4px;
+      width: 28px;
+      opacity: 0;
+      transform: translateX(-60px) rotate(-180deg); // start: 60px left, turned back half a rotation
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease-out;
+    }
 
-      a {
-        background: none;
-        color: $off-white;
+    &:hover,
+    &:focus-visible {
+      background-size: 100% 100%;
 
-        @include button;
+      .hello-icon {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg); // rolls right and stops
       }
 
-      .hello {
-        width: auto;
-        height: auto;
-        position: relative;
-        align-self: start;
-        background: linear-gradient($blue, $blue) no-repeat center / 0% 100%;
-        transition: background-size 0.1s ease;
+      .swap {
+        max-width: 172px; // ≈ width of "Hi. I'm Wanja Mueller"
 
-        .swap {
-          display: inline-grid; // both texts share one cell, stacked
-          overflow: hidden; // hides the text that's slid out
-          max-width: 96px;
-          transition: max-width 0.3s ease;
-
-          span {
-            grid-area: 1 / 1;
-            justify-self: start;
-            white-space: nowrap;
-            transition: opacity 0.3s ease;
-          }
-
-          .swap__hover {
-            opacity: 0;
-          }
-        }
-
-        .hello-icon {
-          position: absolute;
-          top: -30px;
-          right: -4px;
-          width: 28px;
+        .swap__default {
           opacity: 0;
-          transform: translateX(-60px) rotate(-180deg); // start: 60px to the left, turned back half a rotation
-          transition:
-            opacity 0.3s ease,
-            transform 0.3s ease-out;
         }
 
-        &:hover,
-        &:focus-visible {
-          background-size: 100% 100%;
-          .hello-icon {
-            opacity: 1;
-            transform: translateX(0) rotate(0deg); // rolls right and stops in its current spot
-          }
-
-          .swap {
-            max-width: 172px; // ≈ width of "Hi. I'm Wanja Mueller"
-
-            .swap__default {
-              opacity: 0;
-            }
-
-            .swap__hover {
-              opacity: 1;
-            }
-          }
+        .swap__hover {
+          opacity: 1;
         }
-      }
-
-      .hero-text {
-        width: 100%;
-        align-self: center;
-        color: $off-white;
-
-        p {
-          font-size: clamp(4rem, -0.5714rem + 9.5238vw, 8rem);
-          font-weight: 700;
-        }
-
-        .dev p,
-        .front p {
-          white-space: nowrap; // stops the word breaking between letters
-          -webkit-font-smoothing: antialiased;
-          cursor: default;
-
-          .char {
-            display: inline-grid; // both spans share the same grid cell
-
-            > span {
-              grid-area: 1 / 1;
-              text-align: center;
-            }
-
-            .char__ghost {
-              visibility: hidden; // invisible, but keeps the original letter's width
-            }
-
-            .char__shown {
-              transition: color 0.35s ease;
-            }
-
-            &:hover .char__shown {
-              color: $yellow;
-              text-transform: uppercase;
-            }
-
-            &.char--upper:hover .char__shown {
-              text-transform: lowercase;
-            }
-          }
-        }
-
-        .dev {
-          text-align: right;
-        }
-      }
-
-      .touch {
-        align-self: end;
-
-        @include orangeButton;
       }
     }
   }
 
+  // ---------- "Frontend / DEVELOPER" ----------
+  .hero-text {
+    color: $off-white;
+
+    p {
+      font-size: var(--title);
+      font-weight: 700;
+      line-height: 1; // Figma: leading-none
+      letter-spacing: -4px; // Figma: each letter -4px
+      white-space: nowrap; // never break inside the word
+      -webkit-font-smoothing: antialiased;
+      cursor: default;
+    }
+
+    .char {
+      display: inline-grid; // ghost + shown letter share one cell
+
+      > span {
+        grid-area: 1 / 1;
+        text-align: center;
+      }
+
+      .char__ghost {
+        visibility: hidden; // invisible, keeps the original letter's width
+      }
+
+      .char__shown {
+        transition: color 0.35s ease;
+      }
+    }
+
+    .dev {
+      text-align: right;
+    }
+  }
+
+  // ---------- "Get in Touch" ----------
+  .touch {
+    align-self: end;
+    color: $off-white;
+    background: none;
+    @include button;
+    @include orangeButton; // hover now beats the base: (0,5,0) vs (0,4,0)
+  }
+
+  // ---------- Polaroid ----------
+  .photo {
+    position: absolute;
+    top: calc(var(--title) * -0.5); // ≈ -32px at 128px
+    right: calc(var(--title) * 0.12); // ≈ 16px from the block's right edge
+    width: calc(var(--title) * 1.59); // 203px at 128px (Figma)
+    margin: 0;
+    transform: rotate(8deg); // Figma: 8°
+
+    .photo__frame {
+      position: relative;
+      z-index: 1; // frame on top of the photo
+      display: block;
+      width: 100%;
+    }
+
+    .photo__pic {
+      position: absolute;
+      top: 7%;
+      left: 8%;
+      width: 84%;
+      height: 72%;
+      object-fit: cover;
+      filter: grayscale(1);
+      transition: filter 0.6s ease;
+    }
+
+    figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6%;
+      z-index: 2;
+      text-align: center;
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: calc(var(--title) * 0.1875); // 24px at 128px, scales with the photo
+      line-height: 1;
+    }
+
+    .smiley {
+      display: inline-grid;
+      vertical-align: bottom; // same baseline as the name
+      font: inherit;
+
+      > span {
+        grid-area: 1 / 1; // both smileys share one cell
+        font: inherit; // same size as the name
+      }
+    }
+
+    .smiley__old {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .smiley__new {
+      clip-path: inset(0 100% 0 0); // hidden, cut from the right
+    }
+  }
+
+  // ---------- Social icons (desktop only) ----------
   .social {
+    position: absolute;
+    left: max(72px, calc(50% - 660px)); // same gutter as the header
+    bottom: 110px; // Figma
     display: flex;
     flex-direction: column;
     gap: 8px;
-    position: absolute;
-    left: 72px;
-    bottom: 140px;
 
     .social-icon {
-      height: 40px;
       width: 40px;
-      border: 1px solid $off-white;
-      border-radius: 50%;
+      height: 40px;
       display: flex;
       justify-content: center;
       align-items: center;
+      border: 1px solid $off-white;
+      border-radius: 50%;
+      background: linear-gradient($blue, $blue) no-repeat bottom / 100% 0%; // fills bottom → top
+      transition: background-size 0.3s ease;
 
       img {
         display: block;
       }
-
-      background: linear-gradient($blue, $blue) no-repeat bottom / 100% 0%; // bottom → top
-      transition: background-size 0.3s ease;
-
-      &:hover {
-        background-size: 100% 100%;
-      }
     }
   }
 }
 
-@media screen and (min-width: 769px) and (max-width: 1024px) {
+// =========================================================
+// HOVER EFFECTS: only on devices that can really hover,
+// otherwise a tap on a phone leaves them "stuck"
+// =========================================================
+@media (hover: hover) {
   .hero-wrapper {
-    .hero-content {
-      .photo {
-        top: clamp(8.75rem, 21.1747rem - 18.0723vw, 12.5rem);
+    .hero-text .char {
+      &:hover .char__shown {
+        color: $yellow;
+        text-transform: uppercase;
       }
+
+      &.char--upper:hover .char__shown {
+        text-transform: lowercase;
+      }
+    }
+
+    .photo:hover {
+      .photo__pic {
+        filter: grayscale(0);
+      }
+
+      .smiley__old {
+        clip-path: inset(0 0 0 100%); // wiped out
+      }
+
+      .smiley__new {
+        clip-path: inset(0 0 0 0); // "written" in
+      }
+    }
+
+    .social .social-icon:hover {
+      background-size: 100% 100%;
     }
   }
 }
 
-@media screen and (min-width: 1440px) {
+// =========================================================
+// MOBILE + PORTRAIT TABLET: one column, Figma "1_Hero" (375px)
+// - phones: everything ≤ 768px, down to 320px
+// - tablets held upright (iPad 768–1024px portrait) get the same layout,
+//   tablets held sideways (1024×768) keep the desktop layout
+// =========================================================
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
   .hero-wrapper {
-    .hero-content {
-      padding: 0px calc(50% - 660px);
+    height: auto; // grows with the content…
+    min-height: 100svh; // …but is at least one screen tall
+    padding: 112px 16px 120px; // 64px header + air / room above the torn edge
+    scroll-margin-top: 64px; // height of the mobile header
 
-      .photo {
-        right: calc(50% - 400px);
-        top: clamp(8.75rem, -12.0192rem + 23.0769vw, 12.5rem);
-      }
+    .hero-main {
+      // "DEVELOPER" ≈ 5.8 × font size − 36px → always fits (screen − 32px)
+      // 320px → ≈ 54px · 375px → ≈ 65px · 768px → 96px (cap)
+      --title: clamp(2.5rem, calc((100vw - 32px) / 5.3), 6rem);
+      // as wide as "DEVELOPER" (5.8 × size − 9 × 4px spacing), never wider than the screen
+      // → "Get in Touch" lines up with the R on tablets instead of hugging the edge
+      width: min(100%, calc(var(--title) * 5.8 - 36px));
+      gap: 16px; // Figma: hello / Frontend / DEVELOPER
+    }
 
-      .hero-main {
-        padding: 0px calc(50% - 500px);
-      }
+    .hero-text .dev {
+      text-align: left; // both words left-aligned on mobile
+    }
 
-      .social {
-        left: calc(50% - 660px);
+    .touch {
+      margin-top: 16px; // 16 + 16 gap = 32px (Figma)
+    }
+
+    .photo {
+      position: static; // back into the normal flow
+      order: 1; // after the button, although it comes first in the HTML
+      align-self: center;
+      width: 203px; // Figma mobile size, fits 320px (≈ 235px rotated)
+      margin-top: 16px; // 16 + 16 gap = 32px (Figma)
+
+      figcaption {
+        font-size: 1.5rem; // 24px, matches the fixed photo width
       }
+    }
+
+    .social {
+      display: none; // they live in the burger menu now
     }
   }
 }

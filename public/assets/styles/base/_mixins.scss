@@ -23,11 +23,20 @@
 }
 
 @mixin orangeButton {
-  &:hover {
-    transform: translate(3px, 4px);
-    box-shadow: 0 0 0 $off-white;
-    background-color: $orange;
-    transition-duration: 0.15s; // snappy press
+  // transition on the BASE state → it also animates back when the mouse leaves
+  // (at the moment it only has transition-duration inside :hover, so leaving snaps back)
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+
+  // only on devices that can really hover → no "stuck" orange button after a tap on phones
+  @media (hover: hover) {
+    &:hover {
+      transform: translate(3px, 4px); // the button "presses" into its shadow
+      box-shadow: 0 0 0 $off-white;
+      background-color: $orange;
+    }
   }
 }
 

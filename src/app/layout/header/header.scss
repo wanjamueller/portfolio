@@ -325,7 +325,7 @@ header {
   }
 }
 
-@include mobile {
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
   header {
     height: 64px;
     padding: 16px;
