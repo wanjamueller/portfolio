@@ -15,7 +15,7 @@ body {
 
 h2 {
   // font-size: clamp(3rem, 2.7143rem + 1.4286vw, 4rem); // 3-4rem
-  font-size: calcCLamp(48, 64, 1440, 769);
+  font-size: calcClamp(48, 64, 1440, 769);
   font-weight: $bold-weight;
 }
 
