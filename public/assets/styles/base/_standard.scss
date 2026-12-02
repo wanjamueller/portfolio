@@ -9,6 +9,10 @@
   font-family: 'Bricolage Grotesque';
 }
 
+body {
+  background-color: $off-white;
+}
+
 h2 {
   // font-size: clamp(3rem, 2.7143rem + 1.4286vw, 4rem); // 3-4rem
   font-size: calcCLamp(48, 64, 1440, 769);
