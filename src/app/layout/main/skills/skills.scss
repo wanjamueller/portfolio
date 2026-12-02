@@ -266,7 +266,109 @@
 @media screen and (min-width: 1440px) {
   .skills-wrapper {
     .skills-content {
-      padding: 144px calc(50% - 660px);
+      padding-inline: calc(50% - 660px);
+    }
+  }
+}
+
+@media (hover: hover) {
+  img:hover {
+    filter: none;
+    scale: 1.15;
+  }
+}
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .skills-wrapper {
+    scroll-margin-top: 64px;
+
+    .skills-content {
+      padding: 88px 16px 160px;
+      max-width: 560px;
+      margin-inline: auto;
+
+      .skills-intro {
+        flex-direction: column;
+        align-items: flex-end; // header sits on the right, like in Figma
+        gap: 32px;
+        padding-bottom: 40px;
+
+        .skill-header {
+          width: auto;
+          gap: 8px;
+          align-items: flex-end;
+          h4 {
+            font-size: 1.125rem;
+          }
+          h2 {
+            font-size: 3rem;
+          }
+          .skill-set .circle-brush {
+            width: 220px;
+            left: -20px;
+          }
+        }
+
+        .skill-snippet {
+          width: 100%;
+          max-width: none;
+          padding: 40px 16px;
+          font-size: 1.125rem;
+        }
+      }
+
+      .skill-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-right: 0;
+
+        .skills {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr); // 3 columns even at 288px
+          gap: 24px 16px;
+          max-width: none;
+          flex: none;
+
+          .skill {
+            width: auto;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+
+            img {
+              width: 64px;
+              padding-bottom: 0;
+              filter: none;
+            } // color on mobile
+            p {
+              font-size: clamp(0.875rem, 4.4vw, 1.125rem);
+              line-height: 1.2;
+            }
+          }
+        }
+
+        .peel {
+          flex: none;
+          align-self: flex-end;
+          width: min(200px, calc((100% - 32px) / 3 * 2 + 16px)); // 2 grid columns wide at most
+          margin-top: -110px; // overlaps the last row, next to "Material Design"
+          container-type: inline-size;
+
+          .label {
+            font-size: 20cqw;
+          } // 40px at 200px, scales down with the sticker
+          .reveal__title {
+            font-size: 8.8cqw;
+          }
+          .reveal__item svg {
+            width: 24cqw;
+            height: 24cqw;
+          }
+        }
+      }
     }
   }
 }
