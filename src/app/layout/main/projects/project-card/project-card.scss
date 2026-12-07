@@ -150,8 +150,16 @@
     &.featured {
       gap: 24px;
       .project-image > img:not(.sticker) {
-        object-position: bottom;
+        object-fit: contain;
+        object-position: center;
+        transform-origin: center;
+        transform: scale(0.9); // resting: small margin on both sides
       }
+
+      &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {
+        transform: scale(1); // hover: laptop reaches the edges, nothing cut
+      }
+
       .sticker {
         width: 35%;
         bottom: 0;
