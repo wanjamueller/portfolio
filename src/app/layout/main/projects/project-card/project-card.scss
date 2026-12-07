@@ -1,0 +1,167 @@
+@use '../../../../../../public/assets/styles/base/variables' as *;
+@use '../../../../../../public/assets/styles/base/mixins' as mixin;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+
+  .project-image {
+    grid-area: 1 / 1;
+    position: relative;
+    aspect-ratio: 560 / 398;
+    overflow: hidden;
+    border-radius: 20px;
+
+    > img:not(.sticker) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: 76% 50%; // zoom anchored right of centre, as in Figma
+      transition: transform 0.3s ease;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgb(14 16 19 / 0) 50%, $black);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+  }
+
+  .project-text {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h3 {
+      line-height: 1;
+    }
+    p {
+      text-align: justify;
+    }
+  }
+
+  // same grid cell as the image, bottom right
+  .details-btn {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    margin: 0 42px 44px 0; // 40px to the edges including the shadow
+    z-index: 1;
+    display: inline-block;
+    text-decoration: none;
+    border-color: $off-white;
+    background-color: transparent;
+    color: $off-white;
+    @include mixin.button;
+
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  // fade in when the image is hovered or the button has keyboard focus
+  .project-image:hover ~ .details-btn,
+  .details-btn:focus-visible {
+    opacity: 1;
+  }
+
+  // press: the button moves down onto its shadow and turns orange
+  @media (hover: hover) {
+    .details-btn:hover {
+      opacity: 1;
+      transform: translate(3px, 4px);
+      box-shadow: 0 0 0;
+      background-color: $orange;
+    }
+  }
+
+  // keep zoom and gradient while the mouse is on the image or the button
+  &:has(.project-image:hover, .details-btn:hover) .project-image {
+    > img:not(.sticker) {
+      transform: scale(1.1);
+    }
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  // Join: laptop inside the same frame, sticker on the lower left
+  &.featured {
+    gap: 10px;
+
+    .project-image {
+      > img:not(.sticker) {
+        object-fit: contain;
+        object-position: top;
+        transform-origin: top right;
+      }
+
+      &::after {
+        background: linear-gradient(to bottom, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / 50%));
+      }
+    }
+
+    .sticker {
+      position: absolute;
+      left: 0;
+      bottom: 15%;
+      width: 30%;
+      z-index: 1;
+    }
+
+    &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {
+      transform: translateY(7px) scale(1.1);
+    }
+  }
+}
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .project {
+    gap: 24px;
+
+    .project-text h3 {
+      font-size: 1.25rem;
+    }
+
+    // below the text, always visible, black
+    .details-btn {
+      grid-area: 3 / 1;
+      margin: 8px 2px 4px 0;
+      opacity: 1;
+      color: $black;
+      border-color: $black;
+    }
+
+    &.featured {
+      gap: 24px;
+      .project-image > img:not(.sticker) {
+        object-position: bottom;
+      }
+      .sticker {
+        width: 35%;
+        bottom: 0;
+      }
+    }
+  }
+}
+
+@media (hover: none) {
+  .project .details-btn {
+    opacity: 1;
+  }
+}

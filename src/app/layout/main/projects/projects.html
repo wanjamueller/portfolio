@@ -21,18 +21,10 @@
         </p>
       </div>
     </div>
-    <div class="loco">
-      <div class="loco-image">
-        <img src="./assets/img/projects/loco.png" alt="El Pollo Loco screenshot" />
-        <button routerLink="/pollo" class="details-btn">Project details</button>
-      </div>
-      <div class="loco-text">
-        <h3>El Pollo Loco</h3>
-        <p>
-          Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and
-          tabasco salsa to fight against the crazy hen.
-        </p>
-      </div>
+    <div class="projects-list">
+      @for (project of projects; track project.slug) {
+        <app-project-card [project]="project" />
+      }
     </div>
   </div>
 </section>
