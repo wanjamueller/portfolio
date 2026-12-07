@@ -5,4 +5,5 @@ export interface Project {
   description: string;
   image: string;
   imageAlt: string;
+  featured?: boolean;
 }

@@ -9,6 +9,7 @@ export const PROJECTS: Project[] = [
       'Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.',
     image: './assets/img/projects/join.png',
     imageAlt: 'Join screenshot',
+    featured: true,
   },
   {
     slug: 'pollo',
@@ -17,5 +18,6 @@ export const PROJECTS: Project[] = [
       'Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.',
     image: './assets/img/projects/loco.png',
     imageAlt: 'El Pollo Loco screenshot',
+    featured: false,
   },
 ];

@@ -2,44 +2,44 @@
 @use '../../../../../public/assets/styles/base/mixins' as mixin;
 
 .projects-content {
-  padding: 0px 72px;
-  padding-bottom: 0px;
-  min-height: 700px;
-  width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 560px));
   justify-content: space-between;
-  align-items: center;
+  align-items: start;
+  gap: 88px 48px;
+  padding: 144px 72px 0;
+  width: 100%;
   scroll-margin-top: 100px;
 
   .projects-intro {
-    width: 48%;
-    // max-width: 550px;
+    align-self: center;
     display: flex;
     flex-direction: column;
     gap: 48px;
 
+    p {
+      text-align: justify;
+    }
+
     .projects-header {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 50%;
-
-      .projects {
-        position: relative;
-        display: inline-block;
-
-        .brush-mark {
-          position: absolute;
-          left: 0px;
-          bottom: -20px;
-          width: 100%;
-          height: 20px;
-          clip-path: inset(0 0 100% 0); // hidden
-          animation: draw-mark 4s ease-in-out infinite;
-        }
-      }
+      width: fit-content; // brush line as wide as the heading
+      // rest unchanged
     }
   }
+
+  .projects-list {
+    display: contents; // the cards become grid items of .projects-content
+  }
+}
+
+.brush-mark {
+  position: absolute;
+  left: 0px;
+  bottom: -20px;
+  width: 100%;
+  height: 20px;
+  clip-path: inset(0 0 100% 0); // hidden
+  animation: draw-mark 4s ease-in-out infinite;
 }
 
 @keyframes draw-mark {
@@ -60,16 +60,28 @@
   }
 }
 
-@media (hover: none) {
-  .details-btn {
-    opacity: 1;
-    transform: none;
+@media screen and (min-width: 1440px) {
+  .projects-content {
+    padding-inline: calc(50% - 660px);
   }
 }
 
-@media screen and (min-width: 1440px) {
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
   .projects-content {
-    padding: 100px calc(50% - 660px);
-    padding-bottom: 0px;
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+    gap: 40px;
+    padding: 88px 16px 0;
+
+    .projects-intro {
+      align-self: start;
+      gap: 32px;
+      h4 {
+        font-size: 1.125rem;
+      }
+      h2 {
+        font-size: 3rem;
+      }
+    }
   }
 }

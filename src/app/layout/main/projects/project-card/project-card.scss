@@ -1,30 +1,31 @@
 @use '../../../../../../public/assets/styles/base/variables' as *;
 @use '../../../../../../public/assets/styles/base/mixins' as mixin;
 
+:host {
+  display: block;
+  min-width: 0;
+}
+
 .project {
-  width: 48%;
-  // max-width: 550px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 
-  // .loco-image:hover {
-  //   width: 700px;
-  //   overflow: hidden;
-  // }
-
   .project-image {
+    grid-area: 1 / 1;
     position: relative;
-    overflow: hidden; // crops the zoomed image
-    border-radius: 24px;
+    aspect-ratio: 560 / 398;
+    overflow: hidden;
+    border-radius: 20px;
 
-    img {
+    > img:not(.sticker) {
       display: block;
       width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform 0.5s ease;
     }
 
-    // dark gradient at the bottom
     &::after {
       content: '';
       position: absolute;
@@ -34,50 +35,127 @@
       transition: opacity 0.4s ease;
       pointer-events: none;
     }
+  }
 
-    .details-btn {
-      position: absolute;
-      right: 32px;
-      bottom: 32px;
-      z-index: 1;
-      border-color: $off-white;
-      background-color: transparent;
-      color: $off-white;
-      text-decoration: none;
-      display: inline-block;
+  .project-text {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 
-      @include mixin.button;
-
-      opacity: 0;
-      transform: translateY(20px); // hidden start position
-      transition:
-        opacity 0.4s ease-in-out,
-        transform 0.4s ease-in-out,
-        box-shadow 0.4s ease-in-out,
-        background-color 0.15s ease-in-out;
+    h3 {
+      line-height: 1;
     }
+    p {
+      text-align: justify;
+    }
+  }
 
-    &:hover {
-      img {
-        transform: scale(1.1);
-      }
+  // sits in the same grid cell as the image, bottom right
+  .details-btn {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    margin: 0 32px 32px 0;
+    z-index: 1;
+    display: inline-block;
+    text-decoration: none;
+    border-color: $off-white;
+    background-color: transparent;
+    color: $off-white;
+    @include mixin.button;
+    @include mixin.orangeButton;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.4s ease-in-out,
+      transform 0.4s ease-in-out,
+      box-shadow 0.4s ease-in-out,
+      background-color 0.15s ease-in-out;
+  }
+
+  // show the button when the image or the button itself is hovered or focused
+  .project-image:hover ~ .details-btn,
+  .details-btn:hover,
+  .details-btn:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  &:has(.project-image:hover, .details-btn:hover) .project-image {
+    > img:not(.sticker) {
+      transform: scale(1.1);
+    }
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  // Join: laptop without frame, sticker on the lower left
+  &.featured {
+    .project-image {
+      aspect-ratio: auto;
+      overflow: visible;
+      border-radius: 0;
+      margin-bottom: 29px; // 61px to the title in total, as in Figma
 
       &::after {
-        opacity: 1;
+        display: none;
       }
-
-      .details-btn {
-        opacity: 1;
-        transform: translate(0, 0); // visible, resting on its shadow
-
-        // press into the shadow
-        @include mixin.orangeButton;
-      }
-      .project-text {
-        display: flex;
-        flex-direction: column;
-        gap: 32px;
+      > img:not(.sticker) {
+        height: auto;
+        transform: none;
       }
     }
+
+    .sticker {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 30%;
+    }
+
+    .details-btn {
+      color: $black;
+      border-color: $black;
+      margin-bottom: 61px;
+    }
+  }
+}
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .project {
+    gap: 24px;
+
+    .project-text h3 {
+      font-size: 1.25rem;
+    }
+
+    .details-btn,
+    &.featured .details-btn {
+      grid-area: 3 / 1;
+      margin: 8px 2px 4px 0;
+      opacity: 1;
+      transform: none;
+      color: $black;
+      border-color: $black;
+    }
+
+    &.featured {
+      .project-image {
+        margin-bottom: 0;
+      }
+      .sticker {
+        width: 35%;
+      }
+    }
+  }
+}
+
+@media (hover: none) {
+  .project .details-btn {
+    opacity: 1;
+    transform: none;
   }
 }
