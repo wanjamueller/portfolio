@@ -7,7 +7,7 @@ export const PROJECTS: Project[] = [
     title: 'Join',
     description:
       'Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.',
-    image: './assets/img/projects/join.png',
+    image: './assets/img/projects/join-laptop.png',
     imageAlt: 'Join screenshot',
     featured: true,
   },

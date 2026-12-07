@@ -1,4 +1,4 @@
-<article class="project">
+<article class="project" [class.featured]="project().featured">
   <div class="project-image">
     <img [src]="project().image" [alt]="project().imageAlt" />
     @if (project().featured) {
