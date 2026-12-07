@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ProjectCard } from './project-card/project-card';
+import { PROJECTS } from './projects.data';
 
 @Component({
-  imports: [RouterLink],
+  imports: [ProjectCard],
   selector: 'app-projects',
   styleUrl: './projects.scss',
   templateUrl: './projects.html',
 })
-export class Projects {}
+export class Projects {
+  projects = PROJECTS;
+}
