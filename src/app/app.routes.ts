@@ -6,7 +6,8 @@ import { Contact } from './layout/main/contact/contact';
 import { Main } from './layout/main/main';
 import { Hero } from './layout/main/hero/hero';
 import { Imprint } from './layout/imprint/imprint';
-import { Pollo } from './layout/main/projects/pollo/pollo';
+import { PROJECTS } from './layout/main/projects/projects.data';
+import { ProjectDetail } from './layout/main/projects/project-detail/project-detail';
 
 export const routes: Routes = [
   { path: '', component: Main },
@@ -16,6 +17,12 @@ export const routes: Routes = [
   { path: 'projects', component: Projects },
   { path: 'contact', component: Contact },
   { path: 'imprint', component: Imprint },
-  { path: 'pollo', component: Pollo, data: { project: true } },
+  {
+    path: 'projects/:slug',
+    component: ProjectDetail,
+    data: { project: true }, // header and footer rely on this flag
+    canMatch: [(_route, segments) => PROJECTS.some((p) => p.slug === segments[1]?.path)],
+  },
+  { path: 'pollo', redirectTo: 'projects/pollo' }, // keeps old links working
   { path: '**', redirectTo: '' },
 ];
