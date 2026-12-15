@@ -1,6 +1,6 @@
 export interface ProjectSkill {
   name: string;
-  icon: 'JavaScript' | 'html' | 'scss';
+  icon: 'JavaScript' | 'html' | 'scss' | 'type' | 'supa' | 'angular';
 }
 export interface Project {
   slug: string; // used for the detail route

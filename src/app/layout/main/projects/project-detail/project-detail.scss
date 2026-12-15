@@ -2,138 +2,260 @@
 
 .project-wrapper {
   position: relative;
-  width: 100%;
-  height: 100%;
+  isolation: isolate; // keeps the paper (z-index -1, mobile) inside this section
+  overflow: hidden;
   min-height: 100dvh;
-  background-color: $black;
-  background-image: url(../../../../../../public/assets/img/01_backgrounds/04_project.webp);
-  background-size: cover; /* fills width AND height, crops overflow */
-  background-position: left bottom;
-  background-repeat: no-repeat;
-  padding-top: 148px;
-  padding-bottom: calc(#{$footer-overlap} + 40px); // 220px footer overlap + 40px breathing room
+  background: $black url('../../../../../../public/assets/img/01_backgrounds/04_project.webp') 46%
+    100% / cover no-repeat; // 46% = the torn edge stays between the two columns
+  padding: 148px max(72px, calc(50% - 660px)) calc(#{$footer-overlap} + 40px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 536fr) minmax(0, 608fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'back    back'
+    'details media'
+    'forward forward';
+  gap: 48px calcClamp(40, 152, 1440, 769);
+}
+
+// ---------- Go Back / Next Project ----------
+.back,
+.forward {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: $bold-weight;
+  transition: color 0.2s ease;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.back {
+  grid-area: back;
+  justify-self: start;
+  color: $black;
+
+  &:hover,
+  &:focus-visible {
+    color: $orange;
+  }
+}
+
+.forward {
+  grid-area: forward;
+  justify-self: end;
+  align-self: end;
+  color: $off-white;
+
+  &:hover,
+  &:focus-visible {
+    color: $yellow;
+  }
+}
+
+// ---------- left: text ----------
+.project-details {
+  grid-area: details;
+  align-self: end;
+  padding-left: calcClamp(0, 48, 1440, 769);
   display: flex;
   flex-direction: column;
+  gap: 32px;
+  color: $black;
 
-  .nav {
-    flex: 1;
-    gap: 49px;
+  h2 {
+    position: relative; // anchor for the brush line
+    width: fit-content; // line as wide as the title
+    line-height: 1;
+    margin-bottom: 40px; // line (24px) + 48px space, minus the gap
+  }
+
+  h3 {
+    line-height: 1;
+  }
+
+  .text-block {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding-inline: 72px;
+    gap: 16px;
 
-    a {
+    p {
+      text-align: justify;
+    }
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    svg {
+      width: 24px;
       height: 24px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: $bold-weight;
-      color: $black;
-    }
-
-    .forward {
-      // margin-top: auto;
-      align-self: flex-end;
-      color: $off-white;
-
-      .next {
-        rotate: 180deg;
-      }
-    }
-
-    .project-content {
-      display: flex;
-      gap: 152px;
-
-      .project-details {
-        display: flex;
-        flex-direction: column;
-        padding-left: 48px;
-
-        &__header {
-          padding-bottom: 48px;
-        }
-
-        &__content {
-          display: flex;
-          flex-direction: column;
-          gap: 32px;
-          // width: 90%;
-        }
-
-        .description,
-        .details {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-
-        &__skills {
-          display: flex;
-          gap: 8px;
-
-          .skill {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-
-            svg {
-              width: 24px;
-              height: 24px;
-            }
-          }
-        }
-
-        &__timeframe {
-          display: flex;
-          gap: 8px;
-        }
-      }
-    }
-
-    .project-link {
-      display: flex;
-      flex-direction: column;
-      gap: 48px;
-      padding-right: 48px;
-
-      &__img {
-        padding-block: 22px;
-        img {
-          outline: 3px solid $black;
-          outline-offset: -2px; // move the outline 2px inward, onto the image
-          border-radius: 30px;
-        }
-      }
-
-      &-a {
-        display: flex;
-        gap: 33px;
-        justify-content: flex-end;
-
-        &__git {
-          color: $off-white;
-          height: 40px;
-          @include button;
-          @include orangeButton;
-        }
-
-        &__test {
-          color: $off-white;
-          height: 40px;
-          @include button;
-          @include orangeButton;
-        }
-      }
     }
   }
 }
 
-@media screen and (min-width: 1440px) {
+.brush-line {
+  position: absolute;
+  left: 0;
+  bottom: -24px;
+  width: 100%;
+  height: 20px;
+  clip-path: inset(0 100% 0 0); // hidden
+  animation: draw-line 5s ease-in-out infinite; // same as in About me
+}
+
+@keyframes draw-line {
+  0%,
+  83.33%,
+  100% {
+    clip-path: inset(0 100% 0 0); // hidden
+  }
+  16.67%,
+  66.67% {
+    clip-path: inset(0 0 0 0); // drawn
+  }
+}
+
+// ---------- right: image and buttons ----------
+.project-media {
+  grid-area: media;
+  align-self: center;
+  padding-right: calcClamp(0, 48, 1440, 769);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.project-image {
+  position: relative; // anchor for the sticker and the paper
+  aspect-ratio: 560 / 398;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+  }
+
+  app-project-sticker {
+    top: 35%;
+    right: calcClamp(-24, -48, 1440, 769);
+    width: 21.5%;
+  }
+}
+
+.project-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  padding: 0 3px 4px 0; // room for the button shadow
+
+  a {
+    color: $off-white;
+    mix-blend-mode: difference; // readable on black and on the paper
+    line-height: 1;
+    @include button;
+    @include orangeButton;
+
+    &:hover {
+      mix-blend-mode: normal; // otherwise the orange would be inverted
+    }
+  }
+}
+
+// ---------- phones and portrait tablets ----------
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
   .project-wrapper {
-    .nav {
-      padding: 0px calc(50% - 660px);
+    background-image: none; // replaced by the turned paper below
+    padding: 96px 16px calc(#{$footer-overlap} + 40px);
+    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 280px)); // 560px, like the project list
+    grid-template-areas:
+      'details details'
+      'media   media'
+      'back    forward';
+    gap: 40px 0;
+
+    // dark fade at the top, so the white burger icon is visible on the paper
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 80px;
+      background: linear-gradient($black, rgb(14 16 19 / 0));
+      pointer-events: none;
+    }
+  }
+
+  .back,
+  .forward {
+    align-self: end;
+    margin-top: 24px;
+  }
+
+  .back {
+    color: $off-white;
+  }
+
+  .project-details {
+    padding-left: 0;
+
+    h2 {
+      font-size: calcClamp(44, 48, 375, 320); // "El Pollo Loco" stays on one line
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  .project-media {
+    padding-right: 0;
+    gap: 32px;
+  }
+
+  .project-image {
+    app-project-sticker {
+      right: -8px;
+      width: 25%;
+    }
+
+    // the same paper turned by 90°: its torn edge always runs behind the middle of the image.
+    // it is drawn three times in a row, so there is enough paper for long texts
+    &::before {
+      --paper: max(1440px, 160vw); // length of one paper
+      $paper: url('../../../../../../public/assets/img/01_backgrounds/04_project.webp');
+
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--paper) * 1.76);
+      height: 100vw;
+      background-image: $paper, $paper, $paper;
+      background-size: var(--paper) auto;
+      background-repeat: no-repeat;
+      background-position:
+        calc(var(--paper) * 0.76) 50%,
+        calc(var(--paper) * 0.38) 50%,
+        0 50%;
+      transform-origin: 0 0;
+      transform: rotate(90deg) translate(calc(var(--paper) * -1.232), -50%);
     }
   }
 }

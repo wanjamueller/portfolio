@@ -1,9 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PROJECTS } from '../projects.data';
+import { ProjectSticker } from '../project-sticker/project-sticker';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, ProjectSticker],
   selector: 'app-project-detail',
   styleUrl: './project-detail.scss',
   templateUrl: './project-detail.html',
