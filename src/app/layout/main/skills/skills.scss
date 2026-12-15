@@ -117,16 +117,17 @@
           height: 100px;
           width: 90px;
 
-          img {
-            padding-bottom: 5px;
+          svg {
+            margin-bottom: 5px;
             filter: grayscale(100%);
             width: 72px;
+            height: 72px;
             transition:
               filter 0.2s ease-in-out,
               scale 0.2s ease-in-out;
           }
 
-          img:hover {
+          svg:hover {
             filter: none;
             scale: 1.15;
           }
@@ -338,9 +339,10 @@
             align-items: center;
             gap: 4px;
 
-            img {
+            svg {
               width: 64px;
-              padding-bottom: 0;
+              height: 64px;
+              margin-bottom: 0;
               filter: none;
             } // color on mobile
             p {

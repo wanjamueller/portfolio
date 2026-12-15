@@ -66,6 +66,7 @@
       top: -30px;
       right: -4px;
       width: 28px;
+      height: 28px;
       opacity: 0;
       transform: translateX(-60px) rotate(-180deg); // start: 60px left, turned back half a rotation
       transition:
@@ -221,8 +222,10 @@
       background: linear-gradient($blue, $blue) no-repeat bottom / 100% 0%; // fills bottom → top
       transition: background-size 0.3s ease;
 
-      img {
+      svg {
         display: block;
+        width: 24px;
+        height: 24px;
       }
     }
   }

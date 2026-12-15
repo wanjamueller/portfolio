@@ -64,10 +64,12 @@ header {
     align-items: center;
 
     .bar {
+      width: 32px; // new
       height: 8px;
     }
 
     .mark {
+      width: 16px; // new
       height: 16px;
       position: absolute;
     }
