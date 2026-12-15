@@ -10,6 +10,16 @@ export const PROJECTS: Project[] = [
     image: './assets/img/projects/join-laptop.png',
     imageAlt: 'Join screenshot',
     featured: true,
+    implementation:
+      'Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.',
+    duration: '3 weeks',
+    skills: [
+      { name: 'JavaScript', icon: 'JavaScript' },
+      { name: 'HTML', icon: 'html' },
+      { name: 'SCSS', icon: 'scss' },
+    ],
+    githubUrl: 'https://github.com/wanjamueller/join',
+    liveUrl: 'https://join.wanjamueller.com',
   },
   {
     slug: 'pollo',
@@ -19,5 +29,15 @@ export const PROJECTS: Project[] = [
     image: './assets/img/projects/loco.png',
     imageAlt: 'El Pollo Loco screenshot',
     featured: false,
+    implementation:
+      'Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.',
+    duration: '3 weeks',
+    skills: [
+      { name: 'JavaScript', icon: 'JavaScript' },
+      { name: 'HTML', icon: 'html' },
+      { name: 'SCSS', icon: 'scss' },
+    ],
+    githubUrl: 'https://github.com/wanjamueller/el_pollo_loco',
+    liveUrl: 'https://pollo.wanjamueller.com',
   },
 ];

@@ -1,0 +1,56 @@
+<section class="project-wrapper">
+  <div class="nav">
+    <a routerLink="/" fragment="projects">
+      <img src="./assets/img/00_hand-drawn-lines/back-arrow.png" alt="back arrow" />
+      <span>Go Back</span>
+    </a>
+    <div class="project-content">
+      <div class="project-details">
+        <div class="project-details__header">
+          <h2>{{ project().title }}</h2>
+        </div>
+        <div class="project-details__content">
+          <div class="description">
+            <h3>Description</h3>
+            <p>
+              {{ project().description }}
+            </p>
+          </div>
+          <div class="details">
+            <h3>Implementation Details</h3>
+            <p>
+              {{ project().implementation }}
+            </p>
+          </div>
+          <div class="project-details__timeframe">
+            <h4>Duration:</h4>
+            <p>{{ project().duration }}</p>
+          </div>
+          <div class="project-details__skills">
+            @for (skill of project().skills; track skill.name) {
+              <div class="skill">
+                <svg aria-hidden="true">
+                  <use [attr.href]="'./assets/icons/icons.svg#' + skill.icon"></use>
+                </svg>
+                <span>{{ skill.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="project-link">
+        <div class="project-link__img">
+          <img [src]="project().detailImage ?? project().image" [alt]="project().imageAlt" />
+        </div>
+        <div class="project-link-a">
+          <a class="project-link-a__git" [href]="project().githubUrl">GitHub</a>
+          <a class="project-link-a__test" [href]="project().liveUrl">Live Test</a>
+        </div>
+      </div>
+    </div>
+    <a class="forward" [routerLink]="['/projects', nextProject().slug]">
+      <span>Next Project</span>
+      <img class="next" src="./assets/img/00_hand-drawn-lines/back-arrow.png" alt="next project" />
+    </a>
+  </div>
+</section>
