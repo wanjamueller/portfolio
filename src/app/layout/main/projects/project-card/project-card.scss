@@ -1,5 +1,4 @@
-@use '../../../../../../public/assets/styles/base/variables' as *;
-@use '../../../../../../public/assets/styles/base/mixins' as mixin;
+@use '../../../../../../public/assets/styles/base/' as *;
 
 :host {
   display: block;
@@ -64,7 +63,7 @@
     border-color: $off-white;
     background-color: transparent;
     color: $off-white;
-    @include mixin.button;
+    @include button;
 
     opacity: 0;
     transition:
