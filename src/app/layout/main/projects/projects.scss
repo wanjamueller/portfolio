@@ -22,8 +22,14 @@
     }
 
     .projects-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
       width: fit-content; // brush line as wide as the heading
-      // rest unchanged
+
+      .projects {
+        position: relative; // anchor for the brush line
+      }
     }
   }
 
