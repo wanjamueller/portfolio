@@ -116,40 +116,9 @@
     }
 
     .sticker {
-      position: absolute;
       left: 0;
       bottom: 15%;
       width: 30%;
-      aspect-ratio: 1;
-      z-index: 1;
-
-      img,
-      svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-      text {
-        fill: $off-white;
-        font-size: 21px; // scales with the sticker, because it is inside the svg
-        font-weight: $medium-weight;
-        letter-spacing: 0.4px;
-        text-anchor: middle; // centers the words on their arc
-      }
-
-      .sticker-arrow {
-        fill: none;
-        stroke: $off-white;
-        stroke-width: 5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .sticker-arrow-head {
-        fill: $off-white;
-      }
     }
 
     &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {

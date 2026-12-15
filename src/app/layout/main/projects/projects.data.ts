@@ -12,11 +12,13 @@ export const PROJECTS: Project[] = [
     featured: true,
     implementation:
       'Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.',
-    duration: '3 weeks',
+    duration: '5 weeks',
     skills: [
-      { name: 'JavaScript', icon: 'JavaScript' },
       { name: 'HTML', icon: 'html' },
       { name: 'SCSS', icon: 'scss' },
+      { name: 'TypeScript', icon: 'type' },
+      { name: 'Angular', icon: 'angular' },
+      { name: 'Supabase', icon: 'supa' },
     ],
     githubUrl: 'https://github.com/wanjamueller/join',
     liveUrl: 'https://join.wanjamueller.com',

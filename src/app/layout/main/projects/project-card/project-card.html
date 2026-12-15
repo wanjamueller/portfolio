@@ -2,28 +2,7 @@
   <div class="project-image">
     <img [src]="project().image" [alt]="project().imageAlt" />
     @if (project().featured) {
-      <div class="sticker" aria-hidden="true">
-        <img src="./assets/img/03_stickers/00_round/2_blue.webp" alt="" />
-        <svg viewBox="0 0 168 168">
-          <defs>
-            <path id="sticker-top" d="M 26 84 a 58 58 0 0 1 116 0" />
-            <path id="sticker-bottom" d="M 12 84 a 72 72 0 0 0 144 0" />
-          </defs>
-          <text><textPath href="#sticker-top" startOffset="50%">Featured Project</textPath></text>
-          <text>
-            <textPath href="#sticker-bottom" startOffset="50%">Check all details</textPath>
-          </text>
-          <g class="sticker-arrow" transform="translate(0 9) scale(0.9)">
-            <path
-              d="M 45.5 112 C 45 100 45 90 50 80 C 55 68 63 67 67 76 C 72 87 73 103 79 105 C 88 108 91 92 95 82 C 99 68 108 67 114 73 C 119 78 123 84 130 85"
-            />
-            <path
-              class="sticker-arrow-head"
-              d="M 127 73 Q 136 81 149 84 Q 134 90 118 91 L 130 85 Z"
-            />
-          </g>
-        </svg>
-      </div>
+      <app-project-sticker class="sticker" [featured]="true" aria-hidden="true" />
     }
   </div>
   <div class="project-text">
