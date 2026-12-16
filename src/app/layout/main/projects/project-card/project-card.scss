@@ -89,13 +89,16 @@
     }
   }
 
-  // keep zoom and gradient while the mouse is on the image or the button
-  &:has(.project-image:hover, .details-btn:hover) .project-image {
-    > img:not(.sticker) {
-      transform: scale(1.1);
-    }
-    &::after {
-      opacity: 1;
+  // desktop layout only: zoom and gradient while the mouse is on the image or the button
+  @media (min-width: 1025px), (min-width: 769px) and (orientation: landscape) {
+    &:has(.project-image:hover, .details-btn:hover) .project-image {
+      > img:not(.sticker) {
+        transform: scale(1.1);
+        animation-play-state: paused; // Join: the laptop stops where it is
+      }
+      &::after {
+        opacity: 1;
+      }
     }
   }
 
@@ -123,12 +126,6 @@
       bottom: 15%;
       width: 30%;
     }
-
-    // hover: the laptop stops where it is and zooms in
-    &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {
-      animation-play-state: paused;
-      transform: scale(1.1);
-    }
   }
 }
 
@@ -153,12 +150,6 @@
       --float-start: 3%; // high: on mobile the bouncy half goes down
       --float-end: 23.5%; // low
       gap: 24px;
-
-      // no hover effect here: a tap would leave the laptop "stuck"
-      &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {
-        animation-play-state: running;
-        transform: none;
-      }
 
       .sticker {
         width: 35%;
