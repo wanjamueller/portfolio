@@ -101,6 +101,8 @@
 
   // Join: laptop inside the same frame, sticker on the lower left
   &.featured {
+    --float-start: 18%;
+    --float-end: 8%;
     gap: 10px;
 
     .project-image {
@@ -108,6 +110,7 @@
         object-fit: contain;
         object-position: top;
         transform-origin: top right;
+        animation: float 4s infinite;
       }
 
       &::after {
@@ -121,8 +124,10 @@
       width: 30%;
     }
 
+    // hover: the laptop stops where it is and zooms in
     &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {
-      transform: translateY(7px) scale(1.1);
+      animation-play-state: paused;
+      transform: scale(1.1);
     }
   }
 }
@@ -145,16 +150,14 @@
     }
 
     &.featured {
+      --float-start: 3%; // high: on mobile the bouncy half goes down
+      --float-end: 23.5%; // low
       gap: 24px;
-      .project-image > img:not(.sticker) {
-        object-fit: contain;
-        object-position: center;
-        transform-origin: center;
-        transform: scale(0.9); // resting: small margin on both sides
-      }
 
+      // no hover effect here: a tap would leave the laptop "stuck"
       &:has(.project-image:hover, .details-btn:hover) .project-image > img:not(.sticker) {
-        transform: scale(1); // hover: laptop reaches the edges, nothing cut
+        animation-play-state: running;
+        transform: none;
       }
 
       .sticker {
@@ -168,5 +171,26 @@
 @media (hover: none) {
   .project .details-btn {
     opacity: 1;
+  }
+}
+
+// Laptop floats up and down: one half with a small bounce, one half plain
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 var(--float-start);
+    animation-timing-function: cubic-bezier(0.7, -0.4, 0.4, 1.4); // bounce
+  }
+  50% {
+    translate: 0 var(--float-end);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+// visitors who turned off animations in their system settings
+@media (prefers-reduced-motion: reduce) {
+  .project.featured .project-image > img:not(.sticker) {
+    animation: none;
+    translate: 0 var(--float-end);
   }
 }
