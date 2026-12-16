@@ -20,6 +20,24 @@ function field(array $data, string $key): string
     return is_string($value) ? trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value)) : '';
 }
 
+// sites that may use this script from another domain
+$allowedOrigins = [
+    'https://wanjamueller.developerakademie.net',
+    'http://localhost:4200',
+];
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+if (in_array($origin, $allowedOrigins, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+    header('Access-Control-Allow-Headers: Content-Type');
+    header('Vary: Origin');
+}
+
+// the browser asks for permission first, before it sends the form
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    respond(200);
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(405);
 }

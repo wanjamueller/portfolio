@@ -78,12 +78,17 @@ export class Contact {
     }
 
     this.status.set('sending');
-    this.http.post('api/contact.php', this.contactForm.value).subscribe({
-      next: () => {
-        this.status.set('sent');
-        this.contactForm.reset();
-      },
-      error: () => this.status.set('error'), // the text stays in the form
-    });
+    this.http
+      .post(
+        'https://wanjamueller.com/angular-projects/portfolio/api/contact.php',
+        this.contactForm.value,
+      )
+      .subscribe({
+        next: () => {
+          this.status.set('sent');
+          this.contactForm.reset();
+        },
+        error: () => this.status.set('error'), // the text stays in the form
+      });
   }
 }
