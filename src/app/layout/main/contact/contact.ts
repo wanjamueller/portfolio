@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -47,6 +48,9 @@ function minLetters(min: number): ValidatorFn {
   templateUrl: './contact.html',
 })
 export class Contact {
+  private http = inject(HttpClient);
+  status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
   contactForm = new FormGroup({
     name: new FormControl('', [
       Validators.required,
@@ -61,14 +65,25 @@ export class Contact {
     ]),
     help: new FormControl('', [Validators.required, Validators.maxLength(200), minLetters(10)]),
     privacy: new FormControl(false, [Validators.requiredTrue]),
+    website: new FormControl(''), // honeypot, stays empty
   });
 
   onSubmit() {
+    if (this.status() === 'sending') return; // no double emails
+    this.status.set('idle');
+
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched(); // shows all errors when Send is clicked too early
       return;
     }
-    console.log(this.contactForm.value);
-    this.contactForm.reset();
+
+    this.status.set('sending');
+    this.http.post('api/contact.php', this.contactForm.value).subscribe({
+      next: () => {
+        this.status.set('sent');
+        this.contactForm.reset();
+      },
+      error: () => this.status.set('error'), // the text stays in the form
+    });
   }
 }

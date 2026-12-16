@@ -75,14 +75,28 @@
           >I've read the privacy policy and agree to the processing of my data as outlined.</span
         >
       </div>
-      <div class="privacy-error">
-        @if (contactForm.get('privacy')?.dirty || contactForm.get('privacy')?.touched) {
+      <input
+        class="honeypot"
+        type="text"
+        formControlName="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+      <div class="privacy-error" role="status">
+        @if (status() === 'sent') {
+          <p class="success">Thank you! Your message has been sent.</p>
+        } @else if (status() === 'error') {
+          <p class="error">Sending failed. Please try again later.</p>
+        } @else if (contactForm.get('privacy')?.dirty || contactForm.get('privacy')?.touched) {
           @if (contactForm.get('privacy')?.hasError('required')) {
             <p class="error">Please accept the privacy policy.</p>
           }
         }
       </div>
-      <button type="submit">Send</button>
+      <button type="submit" [disabled]="status() === 'sending'">
+        {{ status() === 'sending' ? 'Sending' : 'Send' }}
+      </button>
     </form>
     <div class="stamp" aria-hidden="true">
       <img class="stamp-bg" src="./assets/img/03_stickers/00_round/3_orange.webp" alt="" />

@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://wanjamueller.com",
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/angular-projects/portfolio/api" }
+  }
+}

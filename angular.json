@@ -34,6 +34,10 @@
           "configurations": {
             "production": {
               "baseHref": "/angular-projects/portfolio/",
+              "assets": [
+                { "glob": "**/*", "input": "public" },
+                { "glob": "**/*", "input": "api", "output": "api" }
+              ],
               "budgets": [
                 {
                   "type": "initial",
@@ -58,6 +62,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "portfolio:build:production"
