@@ -127,7 +127,7 @@ export class Contact {
 
     this.status.set('sending');
     this.http
-      .post('https://wanjamueller.com/angular-projects/portfolio/api/contact.php', {
+      .post('https://wanjamueller.de/api/contact.php', {
         name,
         email,
         message: help, // the script expects "message"
