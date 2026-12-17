@@ -20,9 +20,9 @@
         ><svg class="hello-icon" aria-hidden="true">
           <use href="assets/icons/icons.svg#wave"></use>
         </svg>
-        <span class="swap">
-          <span class="swap__default">{{ 'hero.hello' | translate }}</span>
-          <span class="swap__hover" aria-hidden="true">{{ 'hero.helloHover' | translate }}</span>
+        <span class="swap" #swap>
+          <span class="swap__default" #swapDefault>{{ 'hero.hello' | translate }}</span>
+          <span class="swap__hover" #swapHover aria-hidden="true">{{ 'hero.helloHover' | translate }}</span>
         </span></a
       >
       <h1 class="hero-text" aria-label="Frontend Developer">
@@ -51,7 +51,11 @@
           }
         </span>
       </h1>
-      <a routerLink="/" fragment="contact" class="touch">{{ 'hero.getInTouch' | translate }}</a>
+      <a routerLink="/" fragment="contact" class="touch"
+        ><span class="touch__box" #touchBox
+          ><span class="touch__text" #touchText>{{ 'hero.getInTouch' | translate }}</span></span
+        ></a
+      >
     </div>
     <div class="social">
       <div class="linkedin social-icon">
