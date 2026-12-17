@@ -25,14 +25,14 @@
     "remote": "Offen für Remote-Arbeit",
     "subtitle": "WER IST WANJA?",
     "title": "Über mich",
-    "text": "Hallo, ich bin Karl. Schreib hier etwas über dich, das mit IT zu tun hat. Warum programmierst du mit Leidenschaft? Was inspiriert dich, deine Programmierkenntnisse zu verbessern? Lernst du aus jeder Herausforderung, während du nach der effizientesten oder elegantesten Lösung suchst?",
+    "text": "Hallo, ich bin Wanja. Ich baue gern Dinge, ob Teams, Prozesse oder Produkte. In meinen Jahren in Operations und im Produktbereich habe ich gelernt: Die besten Ergebnisse entstehen, wenn man versteht, wie etwas im Kern funktioniert. Deshalb habe ich programmieren gelernt: Ich möchte das Fundament verstehen, denn darauf baut alles andere auf. Jede Herausforderung bringt mir etwas Neues bei, und ich mag Lösungen, die nicht nur funktionieren, sondern sauber und durchdacht sind.",
     "collaborate": "Lass uns zusammenarbeiten und gemeinsam etwas Besonderes schaffen!",
     "talk": "Lass uns reden"
   },
   "skills": {
     "subtitle": "MEIN STACK",
     "title": "Skill Set",
-    "intro": "Eine kurze Einführung in deine Skills. Zeig deine Erfahrung mit verschiedenen Frontend-Technologien und betone, dass du offen dafür bist, Neues zu lernen und dich an neue Technologien anzupassen.",
+    "intro": "Von HTML, CSS und JavaScript bis zu TypeScript, Angular und Supabase: Ich baue moderne Frontends auf einem soliden Fundament. Lernen liegt mir im Blut, und jede neue Technologie ist eine Chance, weiter zu wachsen.",
     "peelLabel": "Sticker abziehen",
     "interested": "Außerdem möchte ich mich hier einarbeiten:",
     "pull": "Einfach abziehen"
@@ -40,7 +40,7 @@
   "projects": {
     "subtitle": "MEINE ARBEIT",
     "title": "Projekte",
-    "intro": "Schau dir meine Projekte an und probier sie aus. Sie zeigen, wie ich responsive, nutzerfreundliche Anwendungen mit effizientem Code umsetze.",
+    "intro": "Schau dich um und klick dich durch meine Projekte. Mit jedem bin ich gewachsen und habe etwas Neues gelernt. Und das ist erst der Anfang: Es kommt noch mehr!",
     "detailsButton": "Projektdetails",
     "join": {
       "description": "Aufgabenmanager nach dem Kanban-Prinzip. Erstelle und organisiere Aufgaben per Drag-and-drop und weise Personen und Kategorien zu.",
@@ -88,8 +88,8 @@
   "contact": {
     "subtitle": "KONTAKT",
     "title": "Lust auf Zusammenarbeit?",
-    "intro1": "Lade Leute ein, dich zu kontaktieren, und beschreibe, welche Rolle dich interessiert. Zeig, dass du mit deinem Fachwissen und deiner Begeisterung fürs Weiterlernen einen echten Beitrag in einem Team leisten kannst.",
-    "intro2": "Zeig Interesse daran, an einem neuen Projekt mitzuarbeiten, und mach deutlich, welchen Mehrwert und welche Skills du mitbringst.",
+    "intro1": "Ich habe jahrelang operative Teams geführt und Produkte im Product Management und in den Product Operations mitgestaltet, immer mit dem Ziel, dass Teams, Prozesse und Prioritäten zusammenpassen. Jetzt möchte ich eine Ebene tiefer gehen und das Fundament selbst bauen, im Frontend.",
+    "intro2": "Du suchst Verstärkung, die das Produkt und den Code dahinter versteht? Dann erzähl mir von deinem Team oder Projekt.",
     "name": {
       "label": "Wie heißt du?",
       "placeholder": "Dein Name",
