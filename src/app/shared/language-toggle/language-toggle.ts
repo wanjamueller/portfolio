@@ -21,13 +21,13 @@ export class LanguageToggle {
    *
    * @param lang - Language to switch to.
    */
-  use(lang: 'en' | 'de') {
+  setLanguage(lang: 'en' | 'de') {
     this.translate.use(lang);
     localStorage.setItem('lang', lang);
   }
 
   /** Switches to the other language. */
-  toggle() {
-    this.use(this.lang() === 'de' ? 'en' : 'de');
+  toggleLanguage() {
+    this.setLanguage(this.lang() === 'de' ? 'en' : 'de');
   }
 }

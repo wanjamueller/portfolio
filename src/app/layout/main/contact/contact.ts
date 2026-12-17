@@ -89,10 +89,9 @@ export class Contact {
   }
 
   /**
-   * Validates and sends the form.
+   * Validates the form and hands it over to {@link sendMessage}.
    *
    * Silently ignores bots (honeypot filled in) and prevents double sending.
-   * On success the form is reset; on error the text stays.
    * Safety net: if the form is somehow invalid (Send is disabled then), shows all errors.
    */
   onSubmit() {
@@ -108,13 +107,20 @@ export class Contact {
 
     if (website) return;
 
+    this.sendMessage(name ?? '', email ?? '', help ?? '');
+  }
+
+  /**
+   * Sends the message to `contact.php`. On success the form is reset; on error the text stays.
+   *
+   * @param name - Name of the sender.
+   * @param email - Email address of the sender.
+   * @param message - The message text.
+   */
+  private sendMessage(name: string, email: string, message: string) {
     this.status.set('sending');
     this.http
-      .post('https://wanjamueller.de/api/contact.php', {
-        name,
-        email,
-        message: help,
-      })
+      .post('https://wanjamueller.de/api/contact.php', { name, email, message })
       .subscribe({
         next: () => {
           this.status.set('sent');
