@@ -118,7 +118,7 @@ footer {
         color: $black;
 
         .footer-icon {
-          display: none; // icons gone on white background, as they are off-white
+          color: $blue;
         }
 
         &:hover,
