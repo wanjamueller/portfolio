@@ -1,0 +1,80 @@
+@use '../../../../public/assets/styles/base/' as *;
+
+.language-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.label {
+  position: relative;
+  display: inline-block;
+  color: $off-white;
+  transition: color 0.3s ease;
+
+  &.active {
+    color: $orange;
+    cursor: default;
+  }
+
+  .box {
+    position: absolute;
+    inset: -8px -4px;
+    width: calc(100% + 10px);
+    height: calc(100% + 16px);
+    transform: rotate(180deg);
+    pointer-events: none;
+    clip-path: inset(100% 0 0 100%);
+    transition: clip-path 0.4s ease;
+  }
+
+  // box only on the language you can switch to, and only with a real mouse (like Figma mobile)
+  @media (hover: hover) {
+    &:not(.active):hover .box {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  &:not(.active):focus-visible .box {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.switch {
+  position: relative;
+  width: 32px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+
+  .bar {
+    width: 32px;
+    height: 8px;
+  }
+
+  .mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+  }
+}
+
+.de .switch .mark {
+  transform: translateX(16px); // 32px bar − 16px knob
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .switch .mark {
+    transition: none;
+  }
+}

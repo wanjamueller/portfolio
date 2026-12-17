@@ -1,0 +1,29 @@
+<div class="language-picker" [class.de]="lang() === 'de'">
+  <button
+    type="button"
+    class="label"
+    [class.active]="lang() === 'en'"
+    [attr.aria-pressed]="lang() === 'en'"
+    (click)="use('en')"
+  >
+    EN<img class="box" src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp" alt="" />
+  </button>
+  <button
+    type="button"
+    class="switch"
+    (click)="toggle()"
+    [attr.aria-label]="'header.switchLanguage' | translate"
+  >
+    <svg class="bar" aria-hidden="true"><use href="assets/icons/icons.svg#toggle-bar"></use></svg>
+    <svg class="mark" aria-hidden="true"><use href="assets/icons/icons.svg#toggle-mark"></use></svg>
+  </button>
+  <button
+    type="button"
+    class="label"
+    [class.active]="lang() === 'de'"
+    [attr.aria-pressed]="lang() === 'de'"
+    (click)="use('de')"
+  >
+    DE<img class="box" src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp" alt="" />
+  </button>
+</div>
