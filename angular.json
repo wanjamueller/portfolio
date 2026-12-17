@@ -33,7 +33,7 @@
           },
           "configurations": {
             "production": {
-              "baseHref": "/angular-projects/portfolio/",
+              "baseHref": "/",
               "assets": [
                 { "glob": "**/*", "input": "public" },
                 { "glob": "**/*", "input": "api", "output": "api" }
