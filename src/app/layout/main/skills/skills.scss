@@ -119,7 +119,6 @@
 
           svg {
             margin-bottom: 5px;
-            filter: grayscale(100%);
             width: 72px;
             height: 72px;
             transition:
@@ -127,9 +126,16 @@
               scale 0.2s ease-in-out;
           }
 
-          svg:hover {
-            filter: none;
-            scale: 1.15;
+          // grey + zoom only with a real mouse; on touch screens the icons stay in colour
+          @media (hover: hover) {
+            svg {
+              filter: grayscale(100%);
+            }
+
+            svg:hover {
+              filter: none;
+              scale: 1.15;
+            }
           }
         }
       }
@@ -269,13 +275,6 @@
     .skills-content {
       padding-inline: calc(50% - 660px);
     }
-  }
-}
-
-@media (hover: hover) {
-  img:hover {
-    filter: none;
-    scale: 1.15;
   }
 }
 
