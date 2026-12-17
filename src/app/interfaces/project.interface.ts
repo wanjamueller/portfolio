@@ -15,7 +15,7 @@ export interface ProjectSkill {
  */
 export interface Project {
   /** URL part of the detail page, e.g. `join` → `/projects/join`. */
-  slug: string; // used for the detail route
+  slug: string;
   /** Project name, the same in every language. */
   title: string;
   /** Translation key of the short description. */
@@ -27,7 +27,7 @@ export interface Project {
   /** `true` = highlighted with the blue "Featured Project" sticker. */
   featured?: boolean;
   /** Optional different image for the detail page. */
-  detailImage?: string; // only if the detail page needs a different image
+  detailImage?: string;
   /** Translation key of the implementation details text. */
   implementation: string;
   /** Translation key of the project duration, e.g. "5 weeks". */

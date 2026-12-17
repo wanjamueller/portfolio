@@ -10,14 +10,14 @@
     [class.active]="lang() === 'en'"
     [attr.aria-pressed]="lang() === 'en'"
     aria-label="English"
-    (click)="use('en')"
+    (click)="setLanguage('en')"
   >
     EN<img class="box" src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp" alt="" />
   </button>
   <button
     type="button"
     class="switch"
-    (click)="toggle()"
+    (click)="toggleLanguage()"
     [attr.aria-label]="'header.switchLanguage' | translate"
   >
     <svg class="bar" aria-hidden="true"><use href="assets/icons/icons.svg#toggle-bar"></use></svg>
@@ -29,7 +29,7 @@
     [class.active]="lang() === 'de'"
     [attr.aria-pressed]="lang() === 'de'"
     aria-label="Deutsch"
-    (click)="use('de')"
+    (click)="setLanguage('de')"
   >
     DE<img class="box" src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp" alt="" />
   </button>

@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Hero section with polaroid, "Hello World" button and the animated job title.
+ * Hero section with polaroid, "Hello World" button, animated job title,
+ * "Get in Touch" button and social links.
  */
 @Component({
   imports: [RouterLink, TranslatePipe],
@@ -27,31 +28,34 @@ export class Hero {
   private touchBox = viewChild.required<ElementRef<HTMLElement>>('touchBox');
   /** Text of the "Get in Touch" button. */
   private touchText = viewChild.required<ElementRef<HTMLElement>>('touchText');
+  /** Used to stop watching the button texts when the hero is removed. */
+  private destroyRef = inject(DestroyRef);
 
+  /**
+   * Starts watching the button texts once the hero is on the page, so the "Hello World"
+   * and "Get in Touch" buttons always fit their text and resize smoothly.
+   */
   constructor() {
-    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => this.watchButtonWidths());
+  }
 
-    // measure the button texts and pass their widths to the CSS, so both buttons always
-    // fit their text and resize smoothly: again after a language switch, once the font
-    // has loaded and when the font size changes with the screen width
-    afterNextRender(() => {
-      const box = this.swap().nativeElement;
-      const def = this.swapDefault().nativeElement;
-      const hover = this.swapHover().nativeElement;
-      const touchBox = this.touchBox().nativeElement;
-      const touchText = this.touchText().nativeElement;
+  /**
+   * Updates the button widths whenever a button text changes size: after a language switch,
+   * once the font has loaded and when the font size changes with the screen width.
+   */
+  private watchButtonWidths() {
+    const texts = [this.swapDefault(), this.swapHover(), this.touchText()];
+    const observer = new ResizeObserver(() => this.setButtonWidths());
+    texts.forEach((text) => observer.observe(text.nativeElement));
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
 
-      const measure = () => {
-        box.style.setProperty('--w-default', `${def.offsetWidth}px`);
-        box.style.setProperty('--w-hover', `${hover.offsetWidth}px`);
-        touchBox.style.setProperty('--w-text', `${touchText.offsetWidth}px`);
-      };
-
-      const observer = new ResizeObserver(measure);
-      observer.observe(def);
-      observer.observe(hover);
-      observer.observe(touchText);
-      destroyRef.onDestroy(() => observer.disconnect());
-    });
+  /** Passes the measured text widths to the CSS as `--w-default`, `--w-hover` and `--w-text`. */
+  private setButtonWidths() {
+    const swap = this.swap().nativeElement;
+    swap.style.setProperty('--w-default', `${this.swapDefault().nativeElement.offsetWidth}px`);
+    swap.style.setProperty('--w-hover', `${this.swapHover().nativeElement.offsetWidth}px`);
+    const touchWidth = this.touchText().nativeElement.offsetWidth;
+    this.touchBox().nativeElement.style.setProperty('--w-text', `${touchWidth}px`);
   }
 }

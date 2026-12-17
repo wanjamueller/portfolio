@@ -6,7 +6,6 @@
 >
   <a routerLink="/" fragment="hero" class="logo" (click)="closeMenu()" [attr.aria-label]="'header.home' | translate"></a>
   <app-language-toggle />
-  <!-- burger: only visible ≤ 768px -->
   <button
     class="burger"
     [class.open]="menuOpen()"
@@ -23,7 +22,6 @@
   </button>
 </header>
 
-<!-- 1) what you SEE: text only, blended on project pages -->
 <nav class="nav nav--text" [class.project]="onProject()" aria-hidden="true">
   <ul>
     <li>
@@ -41,7 +39,6 @@
   </ul>
 </nav>
 
-<!-- 2) what you CLICK: real links + markers, text transparent -->
 <nav class="nav nav--links" [attr.aria-label]="'header.mainNav' | translate">
   <ul>
     <li>

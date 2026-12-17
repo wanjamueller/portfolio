@@ -12,5 +12,5 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class ProjectSticker {
   /** `true` = blue "Featured Project" sticker, `false` = yellow name stamp. */
-  featured = input(false); // true = blue "Featured Project", false = yellow name stamp
+  featured = input(false);
 }

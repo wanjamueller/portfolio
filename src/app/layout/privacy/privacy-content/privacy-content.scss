@@ -3,6 +3,6 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: 30px; // same spacing as the sections of the legal pages
+  gap: 30px;
   @include legal-text;
 }

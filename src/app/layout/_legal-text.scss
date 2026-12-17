@@ -1,7 +1,5 @@
-// Shared text styles of the legal pages and the privacy dialog.
 @use '../../../public/assets/styles/base/variables' as *;
 
-/// Headings, links and blocks inside the legal texts.
 @mixin legal-text {
   h4,
   a {
@@ -14,7 +12,6 @@
     }
   }
 
-  // a block with several lines or paragraphs
   .stack {
     display: flex;
     flex-direction: column;
@@ -28,9 +25,8 @@
   }
 }
 
-/// "Go Back" link or button, styled like the one on the project pages.
 @mixin back-link($color: $black) {
-  align-self: flex-start; // only as wide as its content
+  align-self: flex-start;
   display: flex;
   align-items: center;
   gap: 8px;
