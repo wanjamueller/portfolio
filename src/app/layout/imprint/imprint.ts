@@ -8,7 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   imports: [RouterLink, TranslatePipe],
   selector: 'app-imprint',
-  styleUrl: './imprint.scss',
+  styleUrl: '../legal.scss',
   templateUrl: './imprint.html',
 })
 export class Imprint {}

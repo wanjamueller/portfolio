@@ -9,6 +9,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /** Email check: name part, one @, domain, dot and a top-level domain of at least 2 letters. */
@@ -55,7 +56,7 @@ function minLetters(min: number): ValidatorFn {
  * Contact section with a validated form that sends the message to `contact.php` by email.
  */
 @Component({
-  imports: [ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',

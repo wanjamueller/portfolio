@@ -93,7 +93,11 @@
           />
           <img class="tick" src="./assets/img/00_hand-drawn-lines/00_header/check.webp" alt="" />
         </div>
-        <span id="privacy-text">{{ 'contact.privacy' | translate }}</span>
+        <span id="privacy-text"
+          >{{ 'contact.privacyBefore' | translate
+          }}<a routerLink="/privacy">{{ 'contact.privacyLink' | translate }}</a
+          >{{ 'contact.privacyAfter' | translate }}</span
+        >
       </div>
       <input
         class="honeypot"
