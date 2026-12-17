@@ -25,36 +25,32 @@
           <span class="swap__hover" aria-hidden="true">{{ 'hero.helloHover' | translate }}</span>
         </span></a
       >
-      <div class="hero-text" role="heading" aria-level="1" aria-label="Frontend Developer">
-        <div class="front">
-          <p>
-            @for (char of frontChars; track $index) {
-              <span
-                class="char"
-                [class.char--upper]="char === char.toUpperCase()"
-                aria-hidden="true"
-              >
-                <span class="char__ghost">{{ char }}</span>
-                <span class="char__shown">{{ char }}</span>
-              </span>
-            }
-          </p>
-        </div>
-        <div class="dev">
-          <p>
-            @for (char of devChars; track $index) {
-              <span
-                class="char"
-                [class.char--upper]="char === char.toUpperCase()"
-                aria-hidden="true"
-              >
-                <span class="char__ghost">{{ char }}</span>
-                <span class="char__shown">{{ char }}</span>
-              </span>
-            }
-          </p>
-        </div>
-      </div>
+      <h1 class="hero-text" aria-label="Frontend Developer">
+        <span class="front">
+          @for (char of frontChars; track $index) {
+            <span
+              class="char"
+              [class.char--upper]="char === char.toUpperCase()"
+              aria-hidden="true"
+            >
+              <span class="char__ghost">{{ char }}</span>
+              <span class="char__shown">{{ char }}</span>
+            </span>
+          }
+        </span>
+        <span class="dev">
+          @for (char of devChars; track $index) {
+            <span
+              class="char"
+              [class.char--upper]="char === char.toUpperCase()"
+              aria-hidden="true"
+            >
+              <span class="char__ghost">{{ char }}</span>
+              <span class="char__shown">{{ char }}</span>
+            </span>
+          }
+        </span>
+      </h1>
       <a routerLink="/" fragment="contact" class="touch">{{ 'hero.getInTouch' | translate }}</a>
     </div>
     <div class="social">

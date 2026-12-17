@@ -68,6 +68,16 @@
             color: $off-white;
             opacity: 1;
           }
+
+          // browser autofill (Chrome, Safari): keep the design instead of the light fill
+          &:-webkit-autofill,
+          &:-webkit-autofill:hover,
+          &:-webkit-autofill:focus {
+            -webkit-text-fill-color: $off-white;
+            caret-color: $off-white;
+            font-family: 'Kalam';
+            transition: background-color 9999s ease-in-out 0s; // delays the fill colour so it never shows
+          }
         }
 
         &:hover {

@@ -72,18 +72,20 @@
 </nav>
 <div id="mobile-menu" class="mobile-menu" [class.open]="menuOpen()">
   <nav [attr.aria-label]="'header.mainNav' | translate">
-    <a routerLink="/" fragment="about" (click)="closeMenu()">{{
-      'header.nav.about' | translate
-    }}</a>
-    <a routerLink="/" fragment="skills" (click)="closeMenu()">{{
-      'header.nav.skills' | translate
-    }}</a>
-    <a routerLink="/" fragment="projects" (click)="closeMenu()">{{
-      'header.nav.projects' | translate
-    }}</a>
-    <a routerLink="/" fragment="contact" (click)="closeMenu()">{{
-      'header.nav.contact' | translate
-    }}</a>
+    <ul>
+      <li>
+        <a routerLink="/" fragment="about" (click)="closeMenu()">{{ 'header.nav.about' | translate }}</a>
+      </li>
+      <li>
+        <a routerLink="/" fragment="skills" (click)="closeMenu()">{{ 'header.nav.skills' | translate }}</a>
+      </li>
+      <li>
+        <a routerLink="/" fragment="projects" (click)="closeMenu()">{{ 'header.nav.projects' | translate }}</a>
+      </li>
+      <li>
+        <a routerLink="/" fragment="contact" (click)="closeMenu()">{{ 'header.nav.contact' | translate }}</a>
+      </li>
+    </ul>
   </nav>
 
   <app-language-toggle />
