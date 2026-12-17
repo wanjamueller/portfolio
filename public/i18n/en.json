@@ -32,7 +32,7 @@
   "skills": {
     "subtitle": "MY STACK",
     "title": "Skill set",
-    "intro": "A short introduction of your skills. Highlight your experience of using different front-end technologies and emphasise your openness to learning and adapting to new technologies.",
+    "intro": "From HTML, CSS and JavaScript to TypeScript, Angular and Supabase: I build modern frontends on a solid foundation. Learning is part of who I am, and every new technology is a chance to keep growing.",
     "peelLabel": "Peel sticker",
     "interested": "Also, I'm interested in diving into:",
     "pull": "Pull to peel"
@@ -40,7 +40,7 @@
   "projects": {
     "subtitle": "MY CRAFT",
     "title": "Projects",
-    "intro": "Encourage people to take a look and interact with your projects. Highlight your approach to creating responsive, user-friendly projects with efficient code.",
+    "intro": "Take a look around and click through my projects. Each one helped me grow and taught me something new. And this is just the beginning: more to come!",
     "detailsButton": "Project details",
     "join": {
       "description": "Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.",

@@ -32,7 +32,7 @@
   "skills": {
     "subtitle": "MEIN STACK",
     "title": "Skill Set",
-    "intro": "Eine kurze Einführung in deine Skills. Zeig deine Erfahrung mit verschiedenen Frontend-Technologien und betone, dass du offen dafür bist, Neues zu lernen und dich an neue Technologien anzupassen.",
+    "intro": "Von HTML, CSS und JavaScript bis zu TypeScript, Angular und Supabase: Ich baue moderne Frontends auf einem soliden Fundament. Lernen liegt mir im Blut, und jede neue Technologie ist eine Chance, weiter zu wachsen.",
     "peelLabel": "Sticker abziehen",
     "interested": "Außerdem möchte ich mich hier einarbeiten:",
     "pull": "Einfach abziehen"
@@ -40,7 +40,7 @@
   "projects": {
     "subtitle": "MEINE ARBEIT",
     "title": "Projekte",
-    "intro": "Schau dir meine Projekte an und probier sie aus. Sie zeigen, wie ich responsive, nutzerfreundliche Anwendungen mit effizientem Code umsetze.",
+    "intro": "Schau dich um und klick dich durch meine Projekte. Mit jedem bin ich gewachsen und habe etwas Neues gelernt. Und das ist erst der Anfang: Es kommt noch mehr!",
     "detailsButton": "Projektdetails",
     "join": {
       "description": "Aufgabenmanager nach dem Kanban-Prinzip. Erstelle und organisiere Aufgaben per Drag-and-drop und weise Personen und Kategorien zu.",
