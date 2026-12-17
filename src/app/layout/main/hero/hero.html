@@ -2,7 +2,11 @@
   <div class="hero-content">
     <div class="hero-main">
       <figure class="photo">
-        <img class="photo__pic" src="./assets/img/polaroid.jpg" [alt]="'hero.portraitAlt' | translate" />
+        <img
+          class="photo__pic"
+          src="./assets/img/polaroid.jpg"
+          [alt]="'hero.portraitAlt' | translate"
+        />
         <img class="photo__frame" src="./assets/img/03_stickers/polaroid-frame.webp" alt="" />
         <figcaption>
           Wanja
@@ -13,7 +17,9 @@
         </figcaption>
       </figure>
       <a routerLink="/" fragment="about" class="hello"
-        ><img class="hello-icon" src="./assets/img/icons/waving_hand.svg" alt="" />
+        ><svg class="hello-icon" aria-hidden="true">
+          <use href="assets/icons/icons.svg#wave"></use>
+        </svg>
         <span class="swap">
           <span class="swap__default">{{ 'hero.hello' | translate }}</span>
           <span class="swap__hover" aria-hidden="true">{{ 'hero.helloHover' | translate }}</span>
