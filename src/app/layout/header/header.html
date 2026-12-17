@@ -5,28 +5,7 @@
   [class.menu-open]="menuOpen()"
 >
   <a routerLink="/" fragment="hero" class="logo" (click)="closeMenu()" aria-label="Home"></a>
-  <section class="language-picker">
-    <button>
-      EN<img
-        class="box"
-        src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp"
-        alt="box-marker"
-      />
-    </button>
-    <div class="language-icon">
-      <svg class="bar" aria-hidden="true"><use href="assets/icons/icons.svg#toggle-bar"></use></svg>
-      <svg class="mark" aria-hidden="true">
-        <use href="assets/icons/icons.svg#toggle-mark"></use>
-      </svg>
-    </div>
-    <button>
-      DE<img
-        class="box"
-        src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp"
-        alt="box-marker"
-      />
-    </button>
-  </section>
+  <app-language-toggle />
   <!-- burger: only visible ≤ 768px -->
   <button
     class="burger"
@@ -47,10 +26,18 @@
 <!-- 1) what you SEE: text only, blended on project pages -->
 <nav class="nav nav--text" [class.project]="onProject()" aria-hidden="true">
   <ul>
-    <li><span>About me</span></li>
-    <li><span>Skills</span></li>
-    <li><span>Projects</span></li>
-    <li><span>Contact</span></li>
+    <li>
+      <span>{{ 'header.nav.about' | translate }}</span>
+    </li>
+    <li>
+      <span>{{ 'header.nav.skills' | translate }}</span>
+    </li>
+    <li>
+      <span>{{ 'header.nav.project' | translate }}</span>
+    </li>
+    <li>
+      <span>{{ 'header.nav.contact' | translate }}</span>
+    </li>
   </ul>
 </nav>
 
@@ -59,40 +46,47 @@
   <ul>
     <li>
       <a routerLink="/" fragment="about"
-        >About me<img class="circle" src="./assets/img/00_hand-drawn-lines/00_header/1.webp" alt=""
+        >{{ 'header.nav.about' | translate
+        }}<img class="circle" src="./assets/img/00_hand-drawn-lines/00_header/1.webp" alt=""
       /></a>
     </li>
     <li>
       <a routerLink="/" fragment="skills"
-        >Skills<img
-          class="underline"
-          src="./assets/img/00_hand-drawn-lines/00_header/2.webp"
-          alt=""
+        >{{ 'header.nav.skills' | translate
+        }}<img class="underline" src="./assets/img/00_hand-drawn-lines/00_header/2.webp" alt=""
       /></a>
     </li>
     <li>
       <a routerLink="/" fragment="projects"
-        >Projects<img class="wave" src="./assets/img/00_hand-drawn-lines/00_header/4.webp" alt=""
+        >{{ 'header.nav.project' | translate
+        }}<img class="wave" src="./assets/img/00_hand-drawn-lines/00_header/4.webp" alt=""
       /></a>
     </li>
     <li>
       <a routerLink="/" fragment="contact"
-        >Contact<img class="line" src="./assets/img/00_hand-drawn-lines/00_header/3.webp" alt=""
+        >{{ 'header.nav.contact' | translate
+        }}<img class="line" src="./assets/img/00_hand-drawn-lines/00_header/3.webp" alt=""
       /></a>
     </li>
   </ul>
 </nav>
 <div id="mobile-menu" class="mobile-menu" [class.open]="menuOpen()">
   <nav>
-    <a routerLink="/" fragment="about" (click)="closeMenu()">About me</a>
-    <a routerLink="/" fragment="skills" (click)="closeMenu()">Skills</a>
-    <a routerLink="/" fragment="projects" (click)="closeMenu()">Projects</a>
-    <a routerLink="/" fragment="contact" (click)="closeMenu()">Contact</a>
+    <a routerLink="/" fragment="about" (click)="closeMenu()">{{
+      'header.nav.about' | translate
+    }}</a>
+    <a routerLink="/" fragment="skills" (click)="closeMenu()">{{
+      'header.nav.skills' | translate
+    }}</a>
+    <a routerLink="/" fragment="projects" (click)="closeMenu()">{{
+      'header.nav.project' | translate
+    }}</a>
+    <a routerLink="/" fragment="contact" (click)="closeMenu()">{{
+      'header.nav.contact' | translate
+    }}</a>
   </nav>
 
-  <section class="language-picker">
-    <!-- copy of the same EN / language-icon / DE markup -->
-  </section>
+  <app-language-toggle />
 
   <div class="socials">
     <a href="https://www.linkedin.com/in/wanjamueller/" target="_blank" aria-label="LinkedIn">
