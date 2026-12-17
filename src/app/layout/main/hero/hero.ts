@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
- * Hero section with polaroid, "Hello World" button and the animated job title.
+ * Hero section with polaroid, "Hello World" button, animated job title,
+ * "Get in Touch" button and social links.
  */
 @Component({
   imports: [RouterLink, TranslatePipe],
@@ -28,12 +29,15 @@ export class Hero {
   /** Text of the "Get in Touch" button. */
   private touchText = viewChild.required<ElementRef<HTMLElement>>('touchText');
 
+  /**
+   * Measures the button texts and passes their widths to the CSS, so the "Hello World"
+   * and "Get in Touch" buttons always fit their text and resize smoothly.
+   */
   constructor() {
     const destroyRef = inject(DestroyRef);
 
-    // measure the button texts and pass their widths to the CSS, so both buttons always
-    // fit their text and resize smoothly: again after a language switch, once the font
-    // has loaded and when the font size changes with the screen width
+    // measured again after a language switch, once the font has loaded
+    // and when the font size changes with the screen width
     afterNextRender(() => {
       const box = this.swap().nativeElement;
       const def = this.swapDefault().nativeElement;

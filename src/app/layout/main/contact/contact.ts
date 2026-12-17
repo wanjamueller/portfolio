@@ -109,15 +109,16 @@ export class Contact {
   /**
    * Validates and sends the form.
    *
-   * Shows all errors if the form is invalid, silently ignores bots (honeypot filled in)
-   * and prevents double sending. On success the form is reset; on error the text stays.
+   * Silently ignores bots (honeypot filled in) and prevents double sending.
+   * On success the form is reset; on error the text stays.
+   * Safety net: if the form is somehow invalid (Send is disabled then), shows all errors.
    */
   onSubmit() {
     if (this.status() === 'sending') return; // no double emails
     this.status.set('idle');
 
     if (this.contactForm.invalid) {
-      this.contactForm.markAllAsTouched(); // shows all errors when Send is clicked too early
+      this.contactForm.markAllAsTouched(); // safety net: Send is disabled while the form is invalid
       return;
     }
 

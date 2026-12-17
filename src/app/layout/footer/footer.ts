@@ -20,7 +20,6 @@ export class Footer {
   private router = inject(Router);
 
   /** Current URL, updated after every finished navigation. */
-  // invert method to show footer in $black when background is white
   private url = toSignal(
     // creates a signal that always holds the current URL
     this.router.events.pipe(
