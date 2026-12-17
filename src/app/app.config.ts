@@ -10,6 +10,15 @@ import { routes } from './app.routes';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
+/**
+ * Global application configuration, passed to `bootstrapApplication()` in `main.ts`.
+ *
+ * - Router with component input binding (route params become `input()`s) and
+ *   in-page anchor scrolling for the `#about`, `#skills` … links.
+ * - ngx-translate: loads the texts from `./i18n/<lang>.json`, falls back to English.
+ * - App initializer: picks the start language (saved choice → browser language → English)
+ *   and keeps `<html lang>` in sync with the active language.
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),

@@ -11,6 +11,7 @@ import {
 } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
+/** Email check: name part, one @, domain, dot and a top-level domain of at least 2 letters. */
 const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 //^[^\s@]+      one or more characters that are not a space or @  (name part)
 // @             exactly one @
@@ -18,6 +19,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 // \.            a literal dot
 // [a-zA-Z]{2,}$ top-level domain: at least 2 letters at the end (de, com, berlin)
 
+/** Name check: words of letters (any language), separated by one apostrophe, space, dot or hyphen. */
 const namePattern = /^\p{L}+(?:[' .-]\p{L}+)*\.?$/u;
 // ^             start of the text, nothing may come before
 // \p{L}+        one or more letters (any language: a, ü, é, ł, 李 …) → the first word
@@ -29,6 +31,13 @@ const namePattern = /^\p{L}+(?:[' .-]\p{L}+)*\.?$/u;
 // $             end of the text, nothing may come after
 // u             Unicode flag, required for \p{L} to work
 
+/**
+ * Validator that requires a minimum number of letters (any language), ignoring spaces,
+ * digits and punctuation. An empty field passes, so combine it with `Validators.required`.
+ *
+ * @param min - Minimum number of letters.
+ * @returns A validator that returns `{ minLetters: { required, actual } }` when there are too few letters.
+ */
 function minLetters(min: number): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const value: string = control.value ?? '';
@@ -42,6 +51,9 @@ function minLetters(min: number): ValidatorFn {
   };
 }
 
+/**
+ * Contact section with a validated form that sends the message to `contact.php` by email.
+ */
 @Component({
   imports: [ReactiveFormsModule, TranslatePipe],
   selector: 'app-contact',
@@ -49,9 +61,12 @@ function minLetters(min: number): ValidatorFn {
   templateUrl: './contact.html',
 })
 export class Contact {
+  /** HTTP client used to send the form to the PHP script. */
   private http = inject(HttpClient);
+  /** Sending state, shown below the form: idle, sending, sent or error. */
   status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
+  /** The contact form. `website` is a hidden honeypot field that only bots fill in. */
   contactForm = new FormGroup({
     name: new FormControl('', [
       Validators.required,
@@ -69,6 +84,12 @@ export class Contact {
     website: new FormControl(''), // honeypot, stays empty
   });
 
+  /**
+   * Validates and sends the form.
+   *
+   * Shows all errors if the form is invalid, silently ignores bots (honeypot filled in)
+   * and prevents double sending. On success the form is reset; on error the text stays.
+   */
   onSubmit() {
     if (this.status() === 'sending') return; // no double emails
     this.status.set('idle');

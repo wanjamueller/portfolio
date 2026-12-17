@@ -7,6 +7,9 @@ import { References } from './references/references';
 import { Contact } from './contact/contact';
 import { RouterOutlet } from '@angular/router';
 
+/**
+ * Main page: puts all sections together (hero, about, skills, projects, references, contact).
+ */
 @Component({
   imports: [RouterOutlet, Hero, About, Skills, Projects, References, Contact],
   selector: 'app-main',
