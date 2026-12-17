@@ -1,4 +1,4 @@
-<section class="reference-wrapper">
+<section class="reference-wrapper" aria-labelledby="references-title">
   <div class="reference-content">
     <div class="reference-header">
       <div class="words-wrapper">
@@ -10,7 +10,7 @@
           />{{ 'references.subtitle' | translate }}
         </h4>
       </div>
-      <h2>{{ 'references.title' | translate }}</h2>
+      <h2 id="references-title">{{ 'references.title' | translate }}</h2>
     </div>
     <div class="references">
       <div class="ref ref-one">
@@ -33,7 +33,12 @@
               <h4>Anika Mayer</h4>
               <p>{{ 'references.anika.role' | translate }}</p>
             </div>
-            <a class="ref-link" href="https://www.linkedin.com/in/anika-mayer/" target="_blank">
+            <a
+              class="ref-link"
+              href="https://www.linkedin.com/in/anika-mayer/"
+              target="_blank"
+              [attr.aria-label]="('references.profile' | translate) + ': Anika Mayer'"
+            >
               <span class="linkedin-icon" aria-hidden="true"></span>
               <span>{{ 'references.profile' | translate }}</span>
             </a>
@@ -60,7 +65,12 @@
               <h4>Anastasia Roberz</h4>
               <p>{{ 'references.anastasia.role' | translate }}</p>
             </div>
-            <a class="ref-link" href="https://www.linkedin.com/in/anastasiaroberz/" target="_blank">
+            <a
+              class="ref-link"
+              href="https://www.linkedin.com/in/anastasiaroberz/"
+              target="_blank"
+              [attr.aria-label]="('references.profile' | translate) + ': Anastasia Roberz'"
+            >
               <span class="linkedin-icon" aria-hidden="true"></span>
               <span>{{ 'references.profile' | translate }}</span>
             </a>
@@ -94,6 +104,7 @@
               class="ref-link"
               href="https://www.linkedin.com/in/sven-primus-691738190/"
               target="_blank"
+              [attr.aria-label]="('references.profile' | translate) + ': Sven Primus'"
             >
               <span class="linkedin-icon" aria-hidden="true"></span>
               <span>{{ 'references.profile' | translate }}</span>

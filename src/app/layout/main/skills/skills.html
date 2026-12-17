@@ -1,4 +1,4 @@
-<section id="skills" class="skills-wrapper">
+<section id="skills" class="skills-wrapper" aria-labelledby="skills-title">
   <div class="skills-content">
     <div class="skills-intro">
       <div class="skill-header">
@@ -6,7 +6,7 @@
           <h4>{{ 'skills.subtitle' | translate }}</h4>
         </div>
         <div class="skill-set">
-          <h2>
+          <h2 id="skills-title">
             {{ 'skills.title' | translate }}
             <img
               class="circle-brush"
@@ -24,49 +24,50 @@
       </div>
     </div>
     <div class="skill-container">
-      <div class="skills">
-        <div class="html skill">
+      <div class="skills" role="list">
+        <div class="html skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#html"></use></svg>
           <p>HTML</p>
         </div>
-        <div class="css skill">
+        <div class="css skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#scss"></use></svg>
           <p>CSS</p>
         </div>
-        <div class="java skill">
+        <div class="java skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#JavaScript"></use></svg>
           <p>JavaScript</p>
         </div>
-        <div class="type skill">
+        <div class="type skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#type"></use></svg>
           <p>TypeScript</p>
         </div>
-        <div class="angular skill">
+        <div class="angular skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#angular"></use></svg>
           <p>Angular</p>
         </div>
-        <div class="supabase skill">
+        <div class="supabase skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#supa"></use></svg>
           <p>Supabase</p>
         </div>
-        <div class="git skill">
+        <div class="git skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#git"></use></svg>
           <p>Git</p>
         </div>
-        <div class="api skill">
+        <div class="api skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#api"></use></svg>
           <p>REST-API</p>
         </div>
-        <div class="scrum skill">
+        <div class="scrum skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#scrum"></use></svg>
           <p>Scrum</p>
         </div>
-        <div class="design skill">
+        <div class="design skill" role="listitem">
           <svg aria-hidden="true"><use href="assets/icons/icons.svg#design"></use></svg>
           <p>Material Design</p>
         </div>
       </div>
-      <button class="peel" [class.peeled]="peeled" (click)="togglePeel()" [attr.aria-label]="'skills.peelLabel' | translate">
+      <button class="peel" [class.peeled]="peeled" (click)="togglePeel()"
+        [attr.aria-pressed]="peeled" [attr.aria-label]="'skills.peelLabel' | translate">
         <img
           class="frame frame-1"
           src="./assets/img/03_stickers/01_skills-peel-off/1_default.webp"
@@ -86,13 +87,13 @@
           <p class="reveal__title">{{ 'skills.interested' | translate }}</p>
           <div class="reveal__items">
             <div class="reveal__item">
-              <svg>
+              <svg aria-hidden="true">
                 <use [attr.href]="'./assets/icons/icons.svg#react'"></use>
               </svg>
               <span>React</span>
             </div>
             <div class="reveal__item">
-              <svg>
+              <svg aria-hidden="true">
                 <use [attr.href]="'./assets/icons/icons.svg#vue'"></use>
               </svg>
               <span>Vue.js</span>

@@ -1,9 +1,15 @@
-<div class="language-picker" [class.de]="lang() === 'de'">
+<div
+  class="language-picker"
+  [class.de]="lang() === 'de'"
+  role="group"
+  [attr.aria-label]="'header.language' | translate"
+>
   <button
     type="button"
     class="label"
     [class.active]="lang() === 'en'"
     [attr.aria-pressed]="lang() === 'en'"
+    aria-label="English"
     (click)="use('en')"
   >
     EN<img class="box" src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp" alt="" />
@@ -22,6 +28,7 @@
     class="label"
     [class.active]="lang() === 'de'"
     [attr.aria-pressed]="lang() === 'de'"
+    aria-label="Deutsch"
     (click)="use('de')"
   >
     DE<img class="box" src="./assets/img/00_hand-drawn-lines/00_header/toggle.webp" alt="" />

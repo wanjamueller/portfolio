@@ -10,7 +10,7 @@
         <img class="photo__frame" src="./assets/img/03_stickers/polaroid-frame.webp" alt="" />
         <figcaption>
           Wanja
-          <span class="smiley">
+          <span class="smiley" aria-hidden="true">
             <span class="smiley__old">:)</span>
             <span class="smiley__new" aria-hidden="true">:D</span>
           </span>
@@ -25,9 +25,9 @@
           <span class="swap__hover" aria-hidden="true">{{ 'hero.helloHover' | translate }}</span>
         </span></a
       >
-      <div class="hero-text">
+      <div class="hero-text" role="heading" aria-level="1" aria-label="Frontend Developer">
         <div class="front">
-          <p aria-label="Frontend">
+          <p>
             @for (char of frontChars; track $index) {
               <span
                 class="char"
@@ -41,7 +41,7 @@
           </p>
         </div>
         <div class="dev">
-          <p aria-label="DEVELOPER">
+          <p>
             @for (char of devChars; track $index) {
               <span
                 class="char"

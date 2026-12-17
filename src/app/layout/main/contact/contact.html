@@ -1,9 +1,9 @@
-<section id="contact" class="contact-wrapper">
+<section id="contact" class="contact-wrapper" aria-labelledby="contact-title">
   <div class="contact-content">
     <div class="contact-header">
       <div class="contact-headline">
         <h4>{{ 'contact.subtitle' | translate }}</h4>
-        <h2>{{ 'contact.title' | translate }}</h2>
+        <h2 id="contact-title">{{ 'contact.title' | translate }}</h2>
       </div>
       <p>
         {{ 'contact.intro1' | translate }} <br />
@@ -18,30 +18,46 @@
     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
       <div class="form-question name-entry">
         <label for="name">{{ 'contact.name.label' | translate }}</label>
-        <input id="name" type="text" formControlName="name" [placeholder]="'contact.name.placeholder' | translate" />
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          [placeholder]="'contact.name.placeholder' | translate"
+          aria-required="true"
+          [attr.aria-invalid]="contactForm.get('name')?.touched && contactForm.get('name')?.invalid"
+          [attr.aria-describedby]="contactForm.get('name')?.touched && contactForm.get('name')?.invalid ? 'name-error' : null"
+        />
         @if (contactForm.get('name')?.touched) {
           @if (contactForm.get('name')?.hasError('required')) {
-            <p class="contact-form__error">{{ 'contact.name.required' | translate }}</p>
+            <p id="name-error" class="contact-form__error">{{ 'contact.name.required' | translate }}</p>
           } @else if (contactForm.get('name')?.hasError('minlength')) {
-            <p class="contact-form__error">{{ 'contact.name.minlength' | translate }}</p>
+            <p id="name-error" class="contact-form__error">{{ 'contact.name.minlength' | translate }}</p>
           } @else if (contactForm.get('name')?.hasError('maxlength')) {
-            <p class="contact-form__error">{{ 'contact.name.maxlength' | translate }}</p>
+            <p id="name-error" class="contact-form__error">{{ 'contact.name.maxlength' | translate }}</p>
           } @else if (contactForm.get('name')?.hasError('pattern')) {
-            <p class="contact-form__error">{{ 'contact.name.pattern' | translate }}</p>
+            <p id="name-error" class="contact-form__error">{{ 'contact.name.pattern' | translate }}</p>
           }
         }
       </div>
       <div class="form-question email-entry">
         <label for="email">{{ 'contact.email.label' | translate }}</label>
-        <input id="email" type="email" formControlName="email" [placeholder]="'contact.email.placeholder' | translate" />
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          [placeholder]="'contact.email.placeholder' | translate"
+          aria-required="true"
+          [attr.aria-invalid]="contactForm.get('email')?.touched && contactForm.get('email')?.invalid"
+          [attr.aria-describedby]="contactForm.get('email')?.touched && contactForm.get('email')?.invalid ? 'email-error' : null"
+        />
         @if (contactForm.get('email')?.touched) {
           @if (contactForm.get('email')?.hasError('required')) {
-            <p class="contact-form__error">{{ 'contact.email.required' | translate }}</p>
+            <p id="email-error" class="contact-form__error">{{ 'contact.email.required' | translate }}</p>
           } @else if (
             contactForm.get('email')?.hasError('email') ||
             contactForm.get('email')?.hasError('pattern')
           ) {
-            <p class="contact-form__error">{{ 'contact.email.invalid' | translate }}</p>
+            <p id="email-error" class="contact-form__error">{{ 'contact.email.invalid' | translate }}</p>
           }
         }
       </div>
@@ -52,23 +68,32 @@
           type="text"
           formControlName="help"
           [placeholder]="'contact.help.placeholder' | translate"
+          aria-required="true"
+          [attr.aria-invalid]="contactForm.get('help')?.touched && contactForm.get('help')?.invalid"
+          [attr.aria-describedby]="contactForm.get('help')?.touched && contactForm.get('help')?.invalid ? 'help-error' : null"
         />
         @if (contactForm.get('help')?.touched) {
           @if (contactForm.get('help')?.hasError('required')) {
-            <p class="contact-form__error">{{ 'contact.help.required' | translate }}</p>
+            <p id="help-error" class="contact-form__error">{{ 'contact.help.required' | translate }}</p>
           } @else if (contactForm.get('help')?.hasError('minLetters')) {
-            <p class="contact-form__error">{{ 'contact.help.minLetters' | translate }}</p>
+            <p id="help-error" class="contact-form__error">{{ 'contact.help.minLetters' | translate }}</p>
           } @else if (contactForm.get('help')?.hasError('maxlength')) {
-            <p class="contact-form__error">{{ 'contact.help.maxlength' | translate }}</p>
+            <p id="help-error" class="contact-form__error">{{ 'contact.help.maxlength' | translate }}</p>
           }
         }
       </div>
       <div class="privacy">
         <div class="frame">
-          <input type="checkbox" formControlName="privacy" id="privacy" />
+          <input
+            type="checkbox"
+            formControlName="privacy"
+            id="privacy"
+            aria-required="true"
+            aria-labelledby="privacy-text"
+          />
           <img class="tick" src="./assets/img/00_hand-drawn-lines/00_header/check.webp" alt="" />
         </div>
-        <span>{{ 'contact.privacy' | translate }}</span>
+        <span id="privacy-text">{{ 'contact.privacy' | translate }}</span>
       </div>
       <input
         class="honeypot"
