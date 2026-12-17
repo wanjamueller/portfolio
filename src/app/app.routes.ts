@@ -28,9 +28,9 @@ export const routes: Routes = [
   {
     path: 'projects/:slug',
     component: ProjectDetail,
-    data: { project: true }, // header and footer rely on this flag
+    data: { project: true },
     canMatch: [(_route, segments) => PROJECTS.some((p) => p.slug === segments[1]?.path)],
   },
-  { path: 'pollo', redirectTo: 'projects/pollo' }, // keeps old links working
+  { path: 'pollo', redirectTo: 'projects/pollo' },
   { path: '**', redirectTo: '' },
 ];

@@ -34,7 +34,6 @@ button {
     transition: clip-path 0.4s ease;
   }
 
-  // box only on the language you can switch to, and only with a real mouse (like Figma mobile)
   @media (hover: hover) {
     &:not(.active):hover .box {
       clip-path: inset(0 0 0 0);
@@ -69,7 +68,7 @@ button {
 }
 
 .de .switch .mark {
-  transform: translateX(16px); // 32px bar − 16px knob
+  transform: translateX(16px);
 }
 
 @media (prefers-reduced-motion: reduce) {

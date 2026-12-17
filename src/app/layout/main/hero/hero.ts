@@ -36,8 +36,6 @@ export class Hero {
   constructor() {
     const destroyRef = inject(DestroyRef);
 
-    // measured again after a language switch, once the font has loaded
-    // and when the font size changes with the screen width
     afterNextRender(() => {
       const box = this.swap().nativeElement;
       const def = this.swapDefault().nativeElement;

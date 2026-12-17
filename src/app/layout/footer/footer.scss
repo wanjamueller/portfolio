@@ -4,19 +4,16 @@ footer {
   height: 132px;
   position: relative;
   display: block;
-  margin-top: -$footer-overlap; // overlaps the dark section above (main page)
+  margin-top: -$footer-overlap;
   margin-bottom: 56px;
   padding: 0px 72px;
 
-  // blended text on project pages only
   &.project {
     .blend {
-      color: $off-white; // pure white inverts most cleanly
-      mix-blend-mode: difference; // dark on light background, light on dark
+      color: $off-white;
+      mix-blend-mode: difference;
     }
 
-    // on hover the link gets the blue pill behind the text:
-    // switch the blend off there, otherwise the text would invert against the blue
     .footer-link:hover .blend,
     .footer-link:focus-visible .blend {
       color: $off-white;
@@ -30,7 +27,7 @@ footer {
     justify-content: space-between;
 
     .footer-link {
-      position: relative; // parent for the icon
+      position: relative;
       text-decoration: none;
       color: $off-white;
       font-size: 1.125rem;
@@ -48,7 +45,7 @@ footer {
         width: 28px;
         height: 28px;
         opacity: 0;
-        transform: translateX(-44px) rotate(-180deg); // start: left, turned back
+        transform: translateX(-44px) rotate(-180deg);
         transition:
           opacity 0.3s ease,
           transform 0.6s ease-out;
@@ -60,7 +57,7 @@ footer {
 
         .footer-icon {
           opacity: 1;
-          transform: translateX(0) rotate(0deg); // rolls right and stops in place
+          transform: translateX(0) rotate(0deg);
         }
       }
     }
@@ -97,21 +94,20 @@ footer {
           bottom: -10px;
           width: 100px;
           height: 10px;
-          clip-path: inset(0 100% 0 0); // hidden
+          clip-path: inset(0 100% 0 0);
           transition: clip-path 0.4s ease;
         }
 
         &:hover .brush-mark,
         &:focus-visible .brush-mark {
-          clip-path: inset(0 0 0 0); // fully visible
+          clip-path: inset(0 0 0 0);
         }
       }
     }
   }
 
-  // light version on imprint
   &.light {
-    margin-top: -350px; // no dark section above to overlap
+    margin-top: -350px;
 
     .footer-content {
       .footer-link {
@@ -123,7 +119,7 @@ footer {
 
         &:hover,
         &:focus-visible {
-          color: $off-white; // white text on the blue pill
+          color: $off-white;
         }
       }
 
@@ -151,12 +147,12 @@ footer {
 
     .footer-content {
       flex-wrap: wrap;
-      row-gap: 40px; // room for the icons that roll in above the links
+      row-gap: 40px;
       max-width: 560px;
       margin-inline: auto;
 
       .credits {
-        width: 100%; // own row → the three links wrap below
+        width: 100%;
         flex-direction: row;
         justify-content: space-between;
 

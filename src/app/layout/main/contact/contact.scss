@@ -3,7 +3,7 @@
 .contact-wrapper {
   height: 950px;
   background-image: url(../../../../../public/assets/img/01_backgrounds/03_contact.webp);
-  background-size: 100dvw 950px; /* fills width AND height, crops overflow */
+  background-size: 100dvw 950px;
   background-position: center;
   background-repeat: no-repeat;
   scroll-margin-top: 100px;
@@ -15,7 +15,7 @@
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    position: relative; // anchor for the sticker
+    position: relative;
 
     .contact-header {
       width: 560px;
@@ -26,14 +26,14 @@
       .arrow-right {
         width: 280px;
         align-self: flex-end;
-        clip-path: inset(100% 0 0 0); // hidden
+        clip-path: inset(100% 0 0 0);
         animation: draw-arrow-right 5s ease-in-out infinite;
       }
     }
 
     .contact-form {
       width: 480px;
-      padding-top: 128px; // was 50px, room for the sticker
+      padding-top: 128px;
       display: flex;
       flex-direction: column;
 
@@ -69,14 +69,13 @@
             opacity: 1;
           }
 
-          // browser autofill (Chrome, Safari): keep the design instead of the light fill
           &:-webkit-autofill,
           &:-webkit-autofill:hover,
           &:-webkit-autofill:focus {
             -webkit-text-fill-color: $off-white;
             caret-color: $off-white;
             font-family: 'Kalam';
-            transition: background-color 9999s ease-in-out 0s; // delays the fill colour so it never shows
+            transition: background-color 9999s ease-in-out 0s;
           }
         }
 
@@ -102,7 +101,7 @@
         align-items: start;
 
         .frame {
-          position: relative; // anchor for the tick
+          position: relative;
           width: 24px;
           height: 24px;
           flex-shrink: 0;
@@ -116,7 +115,7 @@
 
           input[type='checkbox'] {
             appearance: none;
-            margin: 0; // browsers add a default margin
+            margin: 0;
             width: 18px;
             height: 18px;
             border: 2px solid $blue;
@@ -130,8 +129,8 @@
             top: 50%;
             left: 50%;
             width: 25px;
-            transform: translate(-30%, -65%); // exactly centered on the box
-            pointer-events: none; // clicks pass through to the input
+            transform: translate(-30%, -65%);
+            pointer-events: none;
             opacity: 0;
             transition: opacity 0.15s ease;
           }
@@ -141,7 +140,6 @@
           }
         }
 
-        // link to the privacy policy inside the consent text
         span a {
           color: $blue;
           font-size: inherit;
@@ -163,18 +161,16 @@
         border-radius: 999px;
         box-shadow: 3px 4px 0 $off-white;
         position: relative;
-        z-index: 1; // stays clickable where the footer overlaps
+        z-index: 1;
         transition:
           color 0.2s ease,
           border-color 0.2s ease,
           box-shadow 0.2s ease;
 
-        // same press-and-orange hover as "Get in Touch", but only while active
         &:enabled {
           @include orangeButton;
         }
 
-        // inactive until the form is valid and the privacy policy is accepted
         &:disabled {
           color: rgba($off-white, 0.35);
           border-color: rgba($off-white, 0.35);
@@ -185,7 +181,7 @@
 
       .honeypot {
         position: absolute;
-        left: -9999px; // invisible for people, bots still find it
+        left: -9999px;
       }
 
       .privacy-error {
@@ -209,7 +205,7 @@
       right: 72px;
       width: calcClamp(120, 168, 1440, 769);
       aspect-ratio: 1;
-      pointer-events: none; // decoration only, never blocks the form
+      pointer-events: none;
 
       .stamp-bg,
       .stamp-text {
@@ -230,7 +226,7 @@
 
       .stamp-text {
         fill: $black;
-        font-size: 11px; // scales with the sticker, because it is inside the svg
+        font-size: 11px;
         font-weight: $bold-weight;
         transform: rotate(15deg);
       }
@@ -261,16 +257,16 @@
 
 @media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
   .contact-wrapper {
-    height: auto; // grows with the stacked content
-    background-size: auto calc(100% + 4px); // keeps the torn edge in proportion, crops the light line at the bottom
+    height: auto;
+    background-size: auto calc(100% + 4px);
     background-position: top center;
 
     .contact-content {
-      position: relative; // anchor for the arrow
+      position: relative;
       flex-direction: column;
       align-items: center;
       gap: 40px;
-      padding: 208px 16px calc(#{$footer-overlap} + 40px); // room for the overlapping footer
+      padding: 208px 16px calc(#{$footer-overlap} + 40px);
 
       .contact-header {
         width: 100%;
@@ -294,7 +290,7 @@
         }
 
         .arrow-right {
-          position: absolute; // sits left of the Send button
+          position: absolute;
           left: max(16px, calc(50% - 280px));
           bottom: calc(#{$footer-overlap} + 52px);
           width: calcClamp(112, 153, 375, 320);
@@ -341,18 +337,18 @@
 
 @keyframes draw-arrow-right {
   0% {
-    clip-path: inset(0 100% 0 0); // hidden
+    clip-path: inset(0 100% 0 0);
   }
   16.67% {
-    clip-path: inset(0 0 0 0); // drawn after 1s
+    clip-path: inset(0 0 0 0);
   }
   66.67% {
-    clip-path: inset(0 0 0 0); // stays for 3s
+    clip-path: inset(0 0 0 0);
   }
   83.33% {
-    clip-path: inset(0 0 0 100%); // erased after 1s
+    clip-path: inset(0 0 0 100%);
   }
   100% {
-    clip-path: inset(0 0 0 100%); // gone for 1s
+    clip-path: inset(0 0 0 100%);
   }
 }

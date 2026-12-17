@@ -15,23 +15,9 @@ import { PrivacyDialog } from '../../privacy/privacy-dialog/privacy-dialog';
 
 /** Email check: name part, one @, domain, dot and a top-level domain of at least 2 letters. */
 const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
-//^[^\s@]+      one or more characters that are not a space or @  (name part)
-// @             exactly one @
-// [^\s@]+       domain name, again no spaces or @
-// \.            a literal dot
-// [a-zA-Z]{2,}$ top-level domain: at least 2 letters at the end (de, com, berlin)
 
 /** Name check: words of letters (any language), separated by one apostrophe, space, dot or hyphen. */
 const namePattern = /^\p{L}+(?:[' .-]\p{L}+)*\.?$/u;
-// ^             start of the text, nothing may come before
-// \p{L}+        one or more letters (any language: a, ü, é, ł, 李 …) → the first word
-// (?:           start a group (?: means "group only, don't capture it")
-//  [' .-]        exactly ONE separator: apostrophe, space, dot or hyphen
-//  \p{L}+        followed by one or more letters → the next word part
-// )*            the group can repeat 0 or more times → any number of further word parts
-// \.?           an optional dot at the very end (for e.g. "Ana M.")
-// $             end of the text, nothing may come after
-// u             Unicode flag, required for \p{L} to work
 
 /**
  * Validator that requires a minimum number of letters (any language), ignoring spaces,
@@ -45,10 +31,6 @@ function minLetters(min: number): ValidatorFn {
     const value: string = control.value ?? '';
     if (!value.trim()) return null;
     const letters = value.match(/\p{L}/gu)?.length ?? 0;
-    // count the letters:
-    //   /\p{L}/  matches one letter of any language
-    //   g        global: find ALL matches, not just the first
-    //   u        Unicode flag, required for \p{L}
     return letters >= min ? null : { minLetters: { required: min, actual: letters } };
   };
 }
@@ -85,7 +67,7 @@ export class Contact {
     ]),
     help: new FormControl('', [Validators.required, Validators.maxLength(200), minLetters(10)]),
     privacy: new FormControl(false, [Validators.requiredTrue]),
-    website: new FormControl(''), // honeypot, stays empty
+    website: new FormControl(''),
   });
 
   /**
@@ -101,8 +83,8 @@ export class Contact {
       width: 'calc(100% - 32px)',
       maxWidth: '1000px',
       ariaLabelledBy: 'privacy-dialog-title',
-      autoFocus: 'dialog', // start at the top of the dialog, not on the first button
-      backdropClass: 'privacy-backdrop', // darkened and blurred, see styles.scss
+      autoFocus: 'dialog',
+      backdropClass: 'privacy-backdrop',
     });
   }
 
@@ -114,31 +96,31 @@ export class Contact {
    * Safety net: if the form is somehow invalid (Send is disabled then), shows all errors.
    */
   onSubmit() {
-    if (this.status() === 'sending') return; // no double emails
+    if (this.status() === 'sending') return;
     this.status.set('idle');
 
     if (this.contactForm.invalid) {
-      this.contactForm.markAllAsTouched(); // safety net: Send is disabled while the form is invalid
+      this.contactForm.markAllAsTouched();
       return;
     }
 
     const { name, email, help, website } = this.contactForm.value;
 
-    if (website) return; // honeypot filled in: this is a bot
+    if (website) return;
 
     this.status.set('sending');
     this.http
       .post('https://wanjamueller.de/api/contact.php', {
         name,
         email,
-        message: help, // the script expects "message"
+        message: help,
       })
       .subscribe({
         next: () => {
           this.status.set('sent');
           this.contactForm.reset();
         },
-        error: () => this.status.set('error'), // the text stays in the form
+        error: () => this.status.set('error'),
       });
   }
 }

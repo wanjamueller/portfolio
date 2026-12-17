@@ -3,9 +3,7 @@
 .skills-wrapper {
   min-height: 800px;
   background-image: url(../../../../../public/assets/img/01_backgrounds/02_skills.webp);
-  // background-size: 100dvw 800px; /* fills width AND height, crops overflow */
   background-size: cover;
-  // background-position: center;
   background-position: bottom center;
   background-repeat: no-repeat;
   scroll-margin-top: 100px;
@@ -40,9 +38,8 @@
             position: absolute;
             left: -30px;
             bottom: 1px;
-            // width:120%;
             width: clamp(16.25rem, 15.3214rem + 4.6429vw, 19.5rem);
-            clip-path: inset(100% 0 0 0); // hidden
+            clip-path: inset(100% 0 0 0);
             animation: draw-circle 5s ease-in-out infinite;
           }
         }
@@ -51,45 +48,27 @@
       .skill-snippet {
         position: relative;
         flex: 1;
-        max-width: 700px; // 700px
-        padding: 40px 20px; // em → scales with the text size
-        font-size: clamp(1rem, 0.8571rem + 0.2976vw, 1.125rem); // 16px → 18px
+        max-width: 700px;
+        padding: 40px 20px;
+        font-size: clamp(1rem, 0.8571rem + 0.2976vw, 1.125rem);
 
         > img {
           position: absolute;
           inset: 0;
           width: 100%;
-          height: 100%; // paper stretches to fit the text
+          height: 100%;
           object-fit: fill;
           z-index: 0;
         }
 
         .skill-text {
-          position: relative; // above the paper
+          position: relative;
           z-index: 1;
           color: $black;
           line-height: 1.2;
         }
       }
     }
-
-    //   .skill-snippet {
-    //     width: 55%;
-
-    //     img {
-    //       width: 100%;
-    //     }
-
-    //     .skill-text {
-    //       width: 80%;
-    //       position: relative;
-    //       top: -100px;
-    //       left: 50px;
-    //       color: $black;
-    //       font-size: 1.125rem;
-    //     }
-    //   }
-    // }
 
     .skill-container {
       display: flex;
@@ -99,16 +78,13 @@
       padding-right: 3%;
 
       .skills {
-        // display: grid;
-        // grid-template-columns: repeat(5, 1fr);
-        flex: 1 1 auto; // this one may shrink…
+        flex: 1 1 auto;
         min-width: 0;
         display: flex;
         flex-wrap: wrap;
         gap: 40px;
         row-gap: 24px;
         max-width: 640px;
-        // margin: auto;
         justify-content: flex-start;
         align-items: flex-end;
         text-align: center;
@@ -126,7 +102,6 @@
               scale 0.2s ease-in-out;
           }
 
-          // grey + zoom only with a real mouse; on touch screens the icons stay in colour
           @media (hover: hover) {
             svg {
               filter: grayscale(100%);
@@ -141,29 +116,20 @@
       }
 
       .peel {
-        // reset default button styles
         flex: 0 0 200px;
         position: relative;
         background: none;
         border: none;
         padding: 0;
         color: $off-white;
-        // font: inherit;
 
-        // positioning
-        // position: absolute;
-        // display: inline-block;
-        // width: 200px;
         transform: rotate(7deg);
-        // bottom: 180px;
-        // right: 10%;
 
         .frame {
           display: block;
           width: 100%;
         }
 
-        // frames 2 + 3 lie exactly on top of frame 1, hidden
         .frame-2,
         .frame-3 {
           position: absolute;
@@ -171,7 +137,6 @@
           opacity: 0;
         }
 
-        // unpeel (second click): frame 3 disappears first, then frame 2
         .frame-3 {
           transition: opacity 0.05s ease 0s;
         }
@@ -182,7 +147,7 @@
 
         .arrow,
         .label {
-          transition: opacity 0.1s ease 0.1s; // text returns after the sticker is back
+          transition: opacity 0.1s ease 0.1s;
         }
 
         .arrow {
@@ -205,7 +170,7 @@
 
         .reveal {
           position: absolute;
-          inset: 12% 5%; // keeps it inside the yellow area
+          inset: 12% 5%;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -215,7 +180,7 @@
           color: $off-white;
           opacity: 0;
           pointer-events: none;
-          transition: opacity 0.05s ease 0s; // disappears at once when unpeeling
+          transition: opacity 0.05s ease 0s;
 
           &__title {
             font-weight: 700;
@@ -243,26 +208,24 @@
 
         &.peeled .reveal {
           opacity: 1;
-          // transition: opacity 0.25s ease 0.1s; // appears after frame 3
         }
 
-        // peel (first click)
         &.peeled {
           .arrow,
           .label,
           .frame-1 {
             opacity: 0;
-            transition-delay: 0s; // text vanishes immediately
+            transition-delay: 0s;
           }
 
           .frame-2 {
             opacity: 1;
-            transition-delay: 0s; // half-peeled first
+            transition-delay: 0s;
           }
 
           .frame-3 {
             opacity: 1;
-            transition-delay: 0.05s; // then fully peeled
+            transition-delay: 0.05s;
           }
         }
       }
@@ -289,7 +252,7 @@
 
       .skills-intro {
         flex-direction: column;
-        align-items: flex-end; // header sits on the right, like in Figma
+        align-items: flex-end;
         gap: 32px;
         padding-bottom: 40px;
 
@@ -325,7 +288,7 @@
 
         .skills {
           display: grid;
-          grid-template-columns: repeat(3, 1fr); // 3 columns even at 288px
+          grid-template-columns: repeat(3, 1fr);
           gap: 24px 16px;
           max-width: none;
           flex: none;
@@ -343,7 +306,7 @@
               height: 64px;
               margin-bottom: 0;
               filter: none;
-            } // color on mobile
+            }
             p {
               font-size: clamp(0.875rem, 4.4vw, 1.125rem);
               line-height: 1.2;
@@ -354,13 +317,13 @@
         .peel {
           flex: none;
           align-self: flex-end;
-          width: min(200px, calc((100% - 32px) / 3 * 2 + 16px)); // 2 grid columns wide at most
-          margin-top: -110px; // overlaps the last row, next to "Material Design"
+          width: min(200px, calc((100% - 32px) / 3 * 2 + 16px));
+          margin-top: -110px;
           container-type: inline-size;
 
           .label {
             font-size: 20cqw;
-          } // 40px at 200px, scales down with the sticker
+          }
           .reveal__title {
             font-size: 8.8cqw;
           }
@@ -376,18 +339,18 @@
 
 @keyframes draw-circle {
   0% {
-    clip-path: inset(0 0 100% 0); // hidden
+    clip-path: inset(0 0 100% 0);
   }
   16.67% {
-    clip-path: inset(0 0 0 0); // drawn after 1s
+    clip-path: inset(0 0 0 0);
   }
   66.67% {
-    clip-path: inset(0 0 0 0); // stays for 3s
+    clip-path: inset(0 0 0 0);
   }
   83.33% {
-    clip-path: inset(0 0 100% 0); // erased after 1s
+    clip-path: inset(0 0 100% 0);
   }
   100% {
-    clip-path: inset(0 0 100% 0); // gone for 1s
+    clip-path: inset(0 0 100% 0);
   }
 }

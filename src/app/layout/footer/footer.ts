@@ -21,29 +21,26 @@ export class Footer {
 
   /** Current URL, updated after every finished navigation. */
   private url = toSignal(
-    // creates a signal that always holds the current URL
     this.router.events.pipe(
-      // router.events emits many events during every navigation (start, end, errors, …)
-      filter((event) => event instanceof NavigationEnd), // keep only "navigation finished" events, when the URL is final
-      map(() => this.router.url), // turn each of those events into the current URL string, e.g. "/imprint"
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
     ),
-    { initialValue: this.router.url }, // value to use before the first navigation has finished (e.g. right after a reload)
+    { initialValue: this.router.url },
   );
 
   /** `true` on the legal pages (imprint, privacy policy) → light footer with dark text. */
-  onLegal = computed(() => ['/imprint', '/privacy'].some((path) => this.url().startsWith(path))); // recalculates automatically whenever url changes
+  onLegal = computed(() => ['/imprint', '/privacy'].some((path) => this.url().startsWith(path)));
 
   /** `true` on project detail pages (route data `project: true`) → blended text. */
   onProject = toSignal(
-    // same logic as in the header: true when the active route has data: { project: true }
     this.router.events.pipe(
-      filter((e) => e instanceof NavigationEnd), // only "navigation finished" events
+      filter((e) => e instanceof NavigationEnd),
       map(() => {
-        let route = this.router.routerState.snapshot.root; // start at the root of the route tree
-        while (route.firstChild) route = route.firstChild; // walk down to the active page
-        return route.data['project'] === true; // read the flag from app.routes.ts
+        let route = this.router.routerState.snapshot.root;
+        while (route.firstChild) route = route.firstChild;
+        return route.data['project'] === true;
       }),
     ),
-    { initialValue: false }, // before the first navigation has finished
+    { initialValue: false },
   );
 }

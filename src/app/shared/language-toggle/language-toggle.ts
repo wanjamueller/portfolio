@@ -14,7 +14,7 @@ export class LanguageToggle {
   /** ngx-translate service that loads and switches the texts. */
   private translate = inject(TranslateService);
   /** Active language as a signal: `'en'` or `'de'`. */
-  lang = this.translate.currentLang; // a signal: 'en' or 'de'
+  lang = this.translate.currentLang;
 
   /**
    * Switches the page to the given language and saves the choice for the next visit.
@@ -23,7 +23,7 @@ export class LanguageToggle {
    */
   use(lang: 'en' | 'de') {
     this.translate.use(lang);
-    localStorage.setItem('lang', lang); // remembered on the next visit
+    localStorage.setItem('lang', lang);
   }
 
   /** Switches to the other language. */

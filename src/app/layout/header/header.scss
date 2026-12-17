@@ -1,9 +1,5 @@
 @use '../../../../public/assets/styles/base/' as *;
 
-// =========================================================
-// HEADER: background bar, logo and language picker only
-// (the nav now lives outside the header, see below)
-// =========================================================
 header {
   height: 100px;
   padding: 19px 72px;
@@ -28,18 +24,13 @@ header {
   }
 }
 
-// =========================================================
-// NAV: shared layout, both layers must be pixel-identical
-// =========================================================
 .nav {
   position: fixed;
   top: 0;
   left: 50%;
-  transform: translateX(-50%); // centered on the screen
-  // 70% of the header's content width (screen minus 2 × 72px padding),
-  // capped at 70% of 1320px = the content width from 1440px upwards
+  transform: translateX(-50%);
   width: min(calc((100% - 144px) * 0.7), 924px);
-  height: 100px; // same height as the header, so the links line up vertically
+  height: 100px;
   display: flex;
   align-items: center;
   font-weight: 700;
@@ -59,49 +50,42 @@ header {
         position: relative;
         display: inline-block;
         text-decoration: none;
-        // set explicitly on BOTH, because the global styles only size <a>, not <span>
         font-size: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
       }
     }
   }
 }
 
-// =========================================================
-// LAYER 1: what you SEE (text only, no markers)
-// =========================================================
 .nav--text {
-  z-index: 11; // above the header, so it also blends with the scrolled background
-  pointer-events: none; // clicks pass through to the link layer
-  color: $off-white; // normal pages: plain text
+  z-index: 11;
+  pointer-events: none;
+  color: $off-white;
 
   &.project {
-    color: white; // pure white inverts most cleanly
-    mix-blend-mode: difference; // blend only on project pages
+    color: white;
+    mix-blend-mode: difference;
   }
 }
 
-// =========================================================
-// LAYER 2: what you CLICK (real links + hover markers)
-// =========================================================
 .nav--links {
-  z-index: 12; // on top, receives hover and clicks
+  z-index: 12;
 
   a {
-    color: transparent; // invisible, but keeps its size and stays readable for screen readers
+    color: transparent;
 
     .circle {
       position: absolute;
-      inset: -8px -16px; // make the circle a bit larger than the text
+      inset: -8px -16px;
       width: calc(100% + 32px);
       height: calc(100% + 16px);
       pointer-events: none;
-      clip-path: inset(0 0 100% 0); // hidden: clipped from the top down
+      clip-path: inset(0 0 100% 0);
       transition: clip-path 0.4s ease;
     }
 
     &:hover .circle,
     &:focus-visible .circle {
-      clip-path: inset(0 0 0 0); // fully visible
+      clip-path: inset(0 0 0 0);
     }
 
     .underline {
@@ -110,7 +94,7 @@ header {
       width: calc(100% + 32px);
       height: calc(100% + 16px);
       pointer-events: none;
-      clip-path: inset(0 100% 0 0); // hidden: clipped from the right
+      clip-path: inset(0 100% 0 0);
       transition: clip-path 0.4s ease;
     }
 
@@ -151,9 +135,6 @@ header {
   }
 }
 
-// =========================================================
-// BURGER BUTTON (hidden on desktop, shown in the mobile mixin)
-// =========================================================
 .burger {
   display: none;
   position: relative;
@@ -169,10 +150,9 @@ header {
     inset: 0;
     width: 100%;
     height: 100%;
-    display: none; // all four hidden, the rules below show exactly one
+    display: none;
   }
 
-  // menu closed → ☰, while pressing the yellow strokes
   &:not(.open) .icon--menu {
     display: block;
   }
@@ -185,7 +165,6 @@ header {
     }
   }
 
-  // menu open → ✕, while pressing the yellow X
   &.open .icon--close {
     display: block;
   }
@@ -198,7 +177,6 @@ header {
     }
   }
 
-  // keyboard users still need to see where the focus is
   &:focus-visible {
     outline: 2px solid $yellow;
     outline-offset: 4px;
@@ -206,29 +184,23 @@ header {
   }
 }
 
-// =========================================================
-// MOBILE MENU (full-screen overlay)
-// =========================================================
 .mobile-menu {
   position: fixed;
-  inset: 0; // covers the whole visible screen
-  z-index: 9; // below the header (10), so the logo and ✕ stay on top and clickable
+  inset: 0;
+  z-index: 9;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 64px;
-  padding-bottom: 12dvh; // keeps the icons above the torn paper edge
+  padding-bottom: 12dvh;
 
-  // center cutout of the hero background: cover + center bottom
-  // = cropped evenly left/right, widens with the screen, tear stays at the bottom
   background-color: $black;
   background-image: url('../../../../public/assets/img/01_backgrounds/01_hero.webp');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
 
-  // closed: invisible, not clickable, not focusable, but animatable
   opacity: 0;
   visibility: hidden;
   transition:
@@ -264,7 +236,7 @@ header {
       width: 40px;
       height: 40px;
       border: 1.5px solid $off-white;
-      border-radius: 50%; // the round outline from Figma
+      border-radius: 50%;
     }
 
     svg {
@@ -287,23 +259,22 @@ header {
     padding: 16px;
 
     .logo {
-      width: 32px; // Figma mobile logo size
+      width: 32px;
       height: 32px;
     }
 
-    // menu open: no dark scrolled bar on top of the menu background
     &.menu-open {
       background-color: transparent;
       backdrop-filter: none;
     }
 
     app-language-toggle {
-      display: none; // only the copy inside the menu is shown
+      display: none;
     }
   }
 
   .nav {
-    display: none; // hides BOTH desktop layers
+    display: none;
   }
 
   .burger {

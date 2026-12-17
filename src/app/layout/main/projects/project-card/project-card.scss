@@ -22,7 +22,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform-origin: 76% 50%; // zoom anchored right of centre, as in Figma
+      transform-origin: 76% 50%;
       transition: transform 0.3s ease;
     }
 
@@ -51,12 +51,11 @@
     }
   }
 
-  // same grid cell as the image, bottom right
   .details-btn {
     grid-area: 1 / 1;
     align-self: end;
     justify-self: end;
-    margin: 0 42px 44px 0; // 40px to the edges including the shadow
+    margin: 0 42px 44px 0;
     z-index: 1;
     display: inline-block;
     text-decoration: none;
@@ -73,13 +72,11 @@
       background-color 0.15s ease;
   }
 
-  // fade in when the image is hovered or the button has keyboard focus
   .project-image:hover ~ .details-btn,
   .details-btn:focus-visible {
     opacity: 1;
   }
 
-  // press: the button moves down onto its shadow and turns orange
   @media (hover: hover) {
     .details-btn:hover {
       opacity: 1;
@@ -89,12 +86,11 @@
     }
   }
 
-  // desktop layout only: zoom and gradient while the mouse is on the image or the button
   @media (min-width: 1025px), (min-width: 769px) and (orientation: landscape) {
     &:has(.project-image:hover, .details-btn:hover) .project-image {
       > img:not(.sticker) {
         transform: scale(1.1);
-        animation-play-state: paused; // Join: the laptop stops where it is
+        animation-play-state: paused;
       }
       &::after {
         opacity: 1;
@@ -102,7 +98,6 @@
     }
   }
 
-  // Join: laptop inside the same frame, sticker on the lower left
   &.featured {
     --float-start: 18%;
     --float-end: 8%;
@@ -137,7 +132,6 @@
       font-size: 1.25rem;
     }
 
-    // below the text, always visible, black
     .details-btn {
       grid-area: 3 / 1;
       margin: 8px 2px 4px 0;
@@ -147,8 +141,8 @@
     }
 
     &.featured {
-      --float-start: 3%; // high: on mobile the bouncy half goes down
-      --float-end: 23.5%; // low
+      --float-start: 3%;
+      --float-end: 23.5%;
       gap: 24px;
 
       .sticker {
@@ -165,12 +159,11 @@
   }
 }
 
-// Laptop floats up and down: one half with a small bounce, one half plain
 @keyframes float {
   0%,
   100% {
     translate: 0 var(--float-start);
-    animation-timing-function: cubic-bezier(0.7, -0.4, 0.4, 1.4); // bounce
+    animation-timing-function: cubic-bezier(0.7, -0.4, 0.4, 1.4);
   }
   50% {
     translate: 0 var(--float-end);
@@ -178,7 +171,6 @@
   }
 }
 
-// visitors who turned off animations in their system settings
 @media (prefers-reduced-motion: reduce) {
   .project.featured .project-image > img:not(.sticker) {
     animation: none;

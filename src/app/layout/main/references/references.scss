@@ -29,7 +29,7 @@
         bottom: -5px;
         width: 60%;
         height: 150%;
-        clip-path: inset(100% 0 0 0); // hidden
+        clip-path: inset(100% 0 0 0);
         animation: draw-arrow 5s ease-in-out infinite;
       }
     }
@@ -43,14 +43,14 @@
     container-type: inline-size;
 
     .ref {
-      position: relative; // parent for the layers inside
-      flex: 0 1 500px; // 500px wide, shrinks evenly when space gets tight
+      position: relative;
+      flex: 0 1 500px;
 
       .ref-bg {
         position: absolute;
         inset: 0;
         width: 100%;
-        height: 100%; // the sticker stretches to the card
+        height: 100%;
       }
 
       .drawn-line {
@@ -64,8 +64,8 @@
       }
 
       .ref-card {
-        position: relative; // in the flow → the text decides the card height
-        aspect-ratio: 500 / 328; // sticker shape, grows if the text needs more room
+        position: relative;
+        aspect-ratio: 500 / 328;
         padding: calcClamp(28, 40, 1440, 769) calcClamp(28, 48, 1440, 769);
         display: flex;
         flex-direction: column;
@@ -92,14 +92,14 @@
         .linkedin-icon {
           width: 18px;
           height: 18px;
-          background-color: currentColor; // icon = same color as the text
+          background-color: currentColor;
           mask: url('../../../../../public/assets/img/icons/linkedin_black.svg') center / contain
             no-repeat;
         }
 
         &:hover,
         &:focus-visible {
-          color: $off-white; // text AND icon change together
+          color: $off-white;
         }
       }
 
@@ -114,11 +114,10 @@
       }
     }
 
-    // individual tilt + overlap
     .ref-one {
       transform: rotate(-3deg);
       margin-top: -60px;
-      margin-right: -12.5cqw; // in .ref-one, was -150px
+      margin-right: -12.5cqw;
       z-index: 3;
     }
 
@@ -133,7 +132,7 @@
     .ref-three {
       transform: rotate(3deg) translateY(-20px);
       margin-top: -20px;
-      margin-left: -12.5cqw; // in .ref-three, was -150px
+      margin-left: -12.5cqw;
       z-index: 1;
 
       &:hover {
@@ -158,7 +157,7 @@
     .reference-header {
       right: 0;
       padding-bottom: 0;
-      max-width: 560px; // same content width as the other sections
+      max-width: 560px;
       align-self: center;
 
       h2 {
@@ -177,7 +176,7 @@
 
         .arrow-image {
           top: 0;
-          right: calc(100% + 8px); // 8px left of the text
+          right: calc(100% + 8px);
           bottom: auto;
           width: 100px;
           height: 36px;
@@ -195,7 +194,7 @@
         max-width: 500px;
 
         .ref-card {
-          aspect-ratio: auto; // portrait on mobile, height comes from the text
+          aspect-ratio: auto;
           min-height: 343px;
           padding: 28px 24px;
           gap: 40px;
@@ -226,18 +225,18 @@
 
 @keyframes draw-arrow {
   0% {
-    clip-path: inset(0 0 0 100%); // hidden
+    clip-path: inset(0 0 0 100%);
   }
   16.67% {
-    clip-path: inset(0 0 0 0); // drawn after 1s
+    clip-path: inset(0 0 0 0);
   }
   66.67% {
-    clip-path: inset(0 0 0 0); // stays for 3s
+    clip-path: inset(0 0 0 0);
   }
   83.33% {
-    clip-path: inset(0 100% 0 0); // erased after 1s
+    clip-path: inset(0 100% 0 0);
   }
   100% {
-    clip-path: inset(0 0 0 100%); // gone for 1s
+    clip-path: inset(0 0 0 100%);
   }
 }
