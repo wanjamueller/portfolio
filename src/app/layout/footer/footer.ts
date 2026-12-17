@@ -7,7 +7,7 @@ import { filter, map } from 'rxjs';
 /**
  * Site footer with logo, copyright, legal notice link and social links.
  *
- * Switches to a light version on the imprint page and to blended text on project pages.
+ * Switches to a light version on the legal pages and to blended text on project pages.
  */
 @Component({
   imports: [RouterLink, TranslatePipe],
@@ -31,8 +31,8 @@ export class Footer {
     { initialValue: this.router.url }, // value to use before the first navigation has finished (e.g. right after a reload)
   );
 
-  /** `true` on the imprint page → light footer with dark text. */
-  onImprint = computed(() => this.url().startsWith('/imprint')); // true on the imprint page; recalculates automatically whenever url changes
+  /** `true` on the legal pages (imprint, privacy policy) → light footer with dark text. */
+  onLegal = computed(() => ['/imprint', '/privacy'].some((path) => this.url().startsWith(path))); // recalculates automatically whenever url changes
 
   /** `true` on project detail pages (route data `project: true`) → blended text. */
   onProject = toSignal(

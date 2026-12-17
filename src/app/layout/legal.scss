@@ -1,0 +1,119 @@
+// Shared layout of the legal pages: imprint and privacy policy.
+@use '../../../public/assets/styles/base/variables' as *;
+
+.legal-wrapper {
+  .background {
+    position: relative;
+    width: 100%;
+    height: 475px;
+    background-image: url(../../../public/assets/img/01_backgrounds/02_skills.webp);
+    background-size: cover; // fills width AND height, crops overflow
+    background-position: bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-margin-top: 100px;
+  }
+
+  .legal-content {
+    position: relative;
+    width: 100%;
+    padding: 0px 72px;
+    top: -475px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    h4,
+    a {
+      color: $blue;
+    }
+
+    // "Go Back" links, styled like the one on the project pages
+    .back {
+      align-self: flex-start; // only as wide as its content
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: $black; // bottom link, on the light background
+      font-weight: $bold-weight;
+      transition: color 0.2s ease;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $orange;
+      }
+    }
+
+    .legal-header {
+      position: relative; // anchor for the back link
+      padding: 200px 0px 200px 0px;
+      color: $off-white;
+
+      // top link, above the title on the dark background
+      .back {
+        position: absolute;
+        top: 136px;
+        left: 0;
+        color: $off-white;
+
+        &:hover,
+        &:focus-visible {
+          color: $orange;
+        }
+      }
+
+      h2 {
+        hyphens: auto; // long German words like "Datenschutzerklärung" break on small screens
+        overflow-wrap: break-word; // fallback if the browser can't hyphenate
+      }
+    }
+
+    .address {
+      ul {
+        padding: 30px 0px 0px 15px;
+      }
+    }
+
+    // a block with several lines or paragraphs
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .signature {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .legal-wrapper {
+    .legal-content {
+      padding: 0px calc(50% - 600px);
+    }
+  }
+}
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .legal-wrapper {
+    .legal-content {
+      max-width: calc(560px + 32px); // 560px text, same as the footer and the main page sections
+      margin-inline: auto;
+      padding: 0 16px; // same side gap as the footer
+
+      .legal-header .back {
+        top: 112px; // below the smaller mobile header
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { Contact } from './layout/main/contact/contact';
 import { Main } from './layout/main/main';
 import { Hero } from './layout/main/hero/hero';
 import { Imprint } from './layout/imprint/imprint';
+import { Privacy } from './layout/privacy/privacy';
 import { PROJECTS } from './layout/main/projects/projects.data';
 import { ProjectDetail } from './layout/main/projects/project-detail/project-detail';
 
@@ -23,6 +24,7 @@ export const routes: Routes = [
   { path: 'projects', component: Projects },
   { path: 'contact', component: Contact },
   { path: 'imprint', component: Imprint },
+  { path: 'privacy', component: Privacy },
   {
     path: 'projects/:slug',
     component: ProjectDetail,
