@@ -240,7 +240,8 @@ header {
     visibility: visible;
   }
 
-  nav {
+  nav ul {
+    list-style: none;
     display: flex;
     flex-direction: column;
     align-items: center;

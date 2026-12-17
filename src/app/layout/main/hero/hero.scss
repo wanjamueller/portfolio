@@ -101,7 +101,9 @@
   .hero-text {
     color: $off-white;
 
-    p {
+    .front,
+    .dev {
+      display: block; // one word per line
       font-size: var(--title);
       font-weight: 700;
       line-height: 1; // Figma: leading-none
