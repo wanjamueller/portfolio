@@ -2,15 +2,12 @@
   <div class="contact-content">
     <div class="contact-header">
       <div class="contact-headline">
-        <h4>CONTACT ME</h4>
-        <h2>Ready to work together?</h2>
+        <h4>{{ 'contact.subtitle' | translate }}</h4>
+        <h2>{{ 'contact.title' | translate }}</h2>
       </div>
       <p>
-        Encourage people to contact you and describe what role you are interested in. Express
-        confidence in your ability to make a meaningful contribution to a team through your
-        expertise and enthusiasm for improving your skills. <br />
-        Show interest in contributing to a new project, while highlighting the value and skills you
-        can bring to the table.
+        {{ 'contact.intro1' | translate }} <br />
+        {{ 'contact.intro2' | translate }}
       </p>
       <img
         class="arrow-right"
@@ -20,49 +17,49 @@
     </div>
     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
       <div class="form-question name-entry">
-        <label for="name">What's your name?</label>
-        <input id="name" type="text" formControlName="name" placeholder="Your name goes here" />
+        <label for="name">{{ 'contact.name.label' | translate }}</label>
+        <input id="name" type="text" formControlName="name" [placeholder]="'contact.name.placeholder' | translate" />
         @if (contactForm.get('name')?.touched) {
           @if (contactForm.get('name')?.hasError('required')) {
-            <p class="contact-form__error">Please enter your name.</p>
+            <p class="contact-form__error">{{ 'contact.name.required' | translate }}</p>
           } @else if (contactForm.get('name')?.hasError('minlength')) {
-            <p class="contact-form__error">Your name needs at least 3 characters.</p>
+            <p class="contact-form__error">{{ 'contact.name.minlength' | translate }}</p>
           } @else if (contactForm.get('name')?.hasError('maxlength')) {
-            <p class="contact-form__error">max. 40 characters.</p>
+            <p class="contact-form__error">{{ 'contact.name.maxlength' | translate }}</p>
           } @else if (contactForm.get('name')?.hasError('pattern')) {
-            <p class="contact-form__error">This pattern does not reflect a real name.</p>
+            <p class="contact-form__error">{{ 'contact.name.pattern' | translate }}</p>
           }
         }
       </div>
       <div class="form-question email-entry">
-        <label for="email">What's your email</label>
-        <input id="email" type="email" formControlName="email" placeholder="youremail@email.com" />
+        <label for="email">{{ 'contact.email.label' | translate }}</label>
+        <input id="email" type="email" formControlName="email" [placeholder]="'contact.email.placeholder' | translate" />
         @if (contactForm.get('email')?.touched) {
           @if (contactForm.get('email')?.hasError('required')) {
-            <p class="contact-form__error">Please enter your email.</p>
+            <p class="contact-form__error">{{ 'contact.email.required' | translate }}</p>
           } @else if (
             contactForm.get('email')?.hasError('email') ||
             contactForm.get('email')?.hasError('pattern')
           ) {
-            <p class="contact-form__error">Please enter a valid email address.</p>
+            <p class="contact-form__error">{{ 'contact.email.invalid' | translate }}</p>
           }
         }
       </div>
       <div class="form-question help-entry">
-        <label for="help">How can I help you?</label>
+        <label for="help">{{ 'contact.help.label' | translate }}</label>
         <input
           id="help"
           type="text"
           formControlName="help"
-          placeholder="Hi Wanja, I am interested in..."
+          [placeholder]="'contact.help.placeholder' | translate"
         />
         @if (contactForm.get('help')?.touched) {
           @if (contactForm.get('help')?.hasError('required')) {
-            <p class="contact-form__error">Please enter your request.</p>
+            <p class="contact-form__error">{{ 'contact.help.required' | translate }}</p>
           } @else if (contactForm.get('help')?.hasError('minLetters')) {
-            <p class="contact-form__error">Your request needs at least 10 letters.</p>
+            <p class="contact-form__error">{{ 'contact.help.minLetters' | translate }}</p>
           } @else if (contactForm.get('help')?.hasError('maxlength')) {
-            <p class="contact-form__error">max. lenth is 200 letters.</p>
+            <p class="contact-form__error">{{ 'contact.help.maxlength' | translate }}</p>
           }
         }
       </div>
@@ -71,18 +68,30 @@
           <input type="checkbox" formControlName="privacy" id="privacy" />
           <img class="tick" src="./assets/img/00_hand-drawn-lines/00_header/check.webp" alt="" />
         </div>
-        <span
-          >I've read the privacy policy and agree to the processing of my data as outlined.</span
-        >
+        <span>{{ 'contact.privacy' | translate }}</span>
       </div>
-      <div class="privacy-error">
-        @if (contactForm.get('privacy')?.dirty || contactForm.get('privacy')?.touched) {
+      <input
+        class="honeypot"
+        type="text"
+        formControlName="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+      <div class="privacy-error" role="status">
+        @if (status() === 'sent') {
+          <p class="success">{{ 'contact.sent' | translate }}</p>
+        } @else if (status() === 'error') {
+          <p class="error">{{ 'contact.error' | translate }}</p>
+        } @else if (contactForm.get('privacy')?.dirty || contactForm.get('privacy')?.touched) {
           @if (contactForm.get('privacy')?.hasError('required')) {
-            <p class="error">Please accept the privacy policy.</p>
+            <p class="error">{{ 'contact.privacyRequired' | translate }}</p>
           }
         }
       </div>
-      <button type="submit">Send</button>
+      <button type="submit" [disabled]="status() === 'sending'">
+        {{ (status() === 'sending' ? 'contact.sending' : 'contact.send') | translate }}
+      </button>
     </form>
     <div class="stamp" aria-hidden="true">
       <img class="stamp-bg" src="./assets/img/03_stickers/00_round/3_orange.webp" alt="" />

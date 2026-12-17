@@ -28,54 +28,6 @@ header {
   }
 }
 
-.language-picker {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-
-  button {
-    background: none;
-    border: none;
-    color: $off-white;
-    position: relative;
-    display: inline-block;
-
-    .box {
-      position: absolute;
-      inset: -8px -4px;
-      width: calc(100% + 10px);
-      height: calc(100% + 16px);
-      transform: rotate(180deg);
-      pointer-events: none;
-      clip-path: inset(100% 0 0 100%);
-      transition: clip-path 0.4s ease;
-    }
-
-    &:hover .box,
-    &:focus-visible .box {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  .language-icon {
-    width: 32px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-
-    .bar {
-      width: 32px; // new
-      height: 8px;
-    }
-
-    .mark {
-      width: 16px; // new
-      height: 16px;
-      position: absolute;
-    }
-  }
-}
-
 // =========================================================
 // NAV: shared layout, both layers must be pixel-identical
 // =========================================================
@@ -343,7 +295,7 @@ header {
       backdrop-filter: none;
     }
 
-    .language-picker {
+    app-language-toggle {
       display: none; // only the copy inside the menu is shown
     }
   }

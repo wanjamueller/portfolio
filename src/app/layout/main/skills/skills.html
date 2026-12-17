@@ -3,11 +3,11 @@
     <div class="skills-intro">
       <div class="skill-header">
         <div class="stack">
-          <h4>MY STACK</h4>
+          <h4>{{ 'skills.subtitle' | translate }}</h4>
         </div>
         <div class="skill-set">
           <h2>
-            Skill set
+            {{ 'skills.title' | translate }}
             <img
               class="circle-brush"
               src="./assets/img/00_hand-drawn-lines/02_skills/circle.webp"
@@ -19,11 +19,7 @@
       <div class="skill-snippet">
         <img src="./assets/img/02_ripped-paper/bg-skills.webp" alt="skill-notes-image" />
         <div class="skill-text">
-          <p>
-            A short introduction of your skills. Highlight your experience of using different
-            front-end technologies and emphasise your openness to learning and adapting to new
-            technologies.
-          </p>
+          <p>{{ 'skills.intro' | translate }}</p>
         </div>
       </div>
     </div>
@@ -70,7 +66,7 @@
           <p>Material Design</p>
         </div>
       </div>
-      <button class="peel" [class.peeled]="peeled" (click)="togglePeel()" aria-label="Peel sticker">
+      <button class="peel" [class.peeled]="peeled" (click)="togglePeel()" [attr.aria-label]="'skills.peelLabel' | translate">
         <img
           class="frame frame-1"
           src="./assets/img/03_stickers/01_skills-peel-off/1_default.webp"
@@ -87,7 +83,7 @@
           alt=""
         />
         <div class="reveal">
-          <p class="reveal__title">Also, I'm interested in diving into:</p>
+          <p class="reveal__title">{{ 'skills.interested' | translate }}</p>
           <div class="reveal__items">
             <div class="reveal__item">
               <svg>
@@ -104,7 +100,7 @@
           </div>
         </div>
         <img class="arrow" src="./assets/img/03_stickers/arrow.webp" alt="" />
-        <span class="label">Pull to peel</span>
+        <span class="label">{{ 'skills.pull' | translate }}</span>
       </button>
     </div>
   </div>

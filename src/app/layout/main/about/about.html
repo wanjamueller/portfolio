@@ -4,30 +4,30 @@
       <img class="paper" src="assets/img/02_ripped-paper/1_yellow.webp" alt="" />
       <div class="details">
         <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#pin"></use></svg>
-        <p>Based in Berlin</p>
+        <p>{{ 'about.based' | translate }}</p>
       </div>
     </div>
     <div class="snippet blue-snippet">
       <img class="paper" src="assets/img/02_ripped-paper/2_blue.webp" alt="" />
       <div class="details">
         <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#onsite"></use></svg>
-        <p>Open to work on-site</p>
+        <p>{{ 'about.onsite' | translate }}</p>
       </div>
     </div>
     <div class="snippet orange-snippet">
       <img class="paper" src="assets/img/02_ripped-paper/3_orange.webp" alt="" />
       <div class="details">
         <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#remote"></use></svg>
-        <p>Open to work remote</p>
+        <p>{{ 'about.remote' | translate }}</p>
       </div>
     </div>
   </div>
   <div class="about-me">
     <div class="about-title">
-      <h4>WHO'S WANJA?</h4>
+      <h4>{{ 'about.subtitle' | translate }}</h4>
       <div>
         <h2>
-          About me
+          {{ 'about.title' | translate }}
           <img
             class="brush-line"
             src="assets/img/00_hand-drawn-lines/01_about-me/line.webp"
@@ -37,14 +37,9 @@
       </div>
     </div>
     <div>
-      <p>
-        Hey there, I'm Karl. Write some information about yourself that is IT related. Why are you
-        passionate about coding? What is your source of inspiration for improving your programming
-        skills? Do you learn from each challenge as you search for the most efficient or elegant
-        solution?
-      </p>
-      <p>Let's collaborate and build something remarkable together!</p>
+      <p>{{ 'about.text' | translate }}</p>
+      <p>{{ 'about.collaborate' | translate }}</p>
     </div>
-    <a routerLink="/" fragment="contact" class="talk">Let's talk</a>
+    <a routerLink="/" fragment="contact" class="talk">{{ 'about.talk' | translate }}</a>
   </div>
 </section>

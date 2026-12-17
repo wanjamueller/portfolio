@@ -5,14 +5,12 @@ export const PROJECTS: Project[] = [
   {
     slug: 'join',
     title: 'Join',
-    description:
-      'Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.',
+    description: 'projects.join.description',
     image: './assets/img/projects/join-laptop.png',
-    imageAlt: 'Join screenshot',
+    imageAlt: 'projects.join.imageAlt',
     featured: true,
-    implementation:
-      'Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.',
-    duration: '5 weeks',
+    implementation: 'projects.join.implementation',
+    duration: 'projects.join.duration',
     skills: [
       { name: 'HTML', icon: 'html' },
       { name: 'SCSS', icon: 'scss' },
@@ -26,14 +24,12 @@ export const PROJECTS: Project[] = [
   {
     slug: 'pollo',
     title: 'El Pollo Loco',
-    description:
-      'Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.',
+    description: 'projects.pollo.description',
     image: './assets/img/projects/loco.png',
-    imageAlt: 'El Pollo Loco screenshot',
+    imageAlt: 'projects.pollo.imageAlt',
     featured: false,
-    implementation:
-      'Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.',
-    duration: '3 weeks',
+    implementation: 'projects.pollo.implementation',
+    duration: 'projects.pollo.duration',
     skills: [
       { name: 'JavaScript', icon: 'JavaScript' },
       { name: 'HTML', icon: 'html' },

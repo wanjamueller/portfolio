@@ -1,0 +1,142 @@
+{
+  "header": {
+    "switchLanguage": "Switch language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "nav": {
+      "about": "About me",
+      "skills": "Skills",
+      "projects": "Projects",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "portraitAlt": "Portrait of Wanja Mueller",
+    "hello": "Hello World",
+    "helloHover": "Hi. I'm Wanja Mueller",
+    "getInTouch": "Get in Touch"
+  },
+  "about": {
+    "based": "Based in Berlin",
+    "onsite": "Open to work on-site",
+    "remote": "Open to work remote",
+    "subtitle": "WHO'S WANJA?",
+    "title": "About me",
+    "text": "Hey there, I'm Karl. Write some information about yourself that is IT related. Why are you passionate about coding? What is your source of inspiration for improving your programming skills? Do you learn from each challenge as you search for the most efficient or elegant solution?",
+    "collaborate": "Let's collaborate and build something remarkable together!",
+    "talk": "Let's talk"
+  },
+  "skills": {
+    "subtitle": "MY STACK",
+    "title": "Skill set",
+    "intro": "A short introduction of your skills. Highlight your experience of using different front-end technologies and emphasise your openness to learning and adapting to new technologies.",
+    "peelLabel": "Peel sticker",
+    "interested": "Also, I'm interested in diving into:",
+    "pull": "Pull to peel"
+  },
+  "projects": {
+    "subtitle": "MY CRAFT",
+    "title": "Projects",
+    "intro": "Encourage people to take a look and interact with your projects. Highlight your approach to creating responsive, user-friendly projects with efficient code.",
+    "detailsButton": "Project details",
+    "join": {
+      "description": "Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.",
+      "imageAlt": "Join screenshot",
+      "implementation": "Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.",
+      "duration": "5 weeks"
+    },
+    "pollo": {
+      "description": "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
+      "imageAlt": "El Pollo Loco screenshot",
+      "implementation": "Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.",
+      "duration": "3 weeks"
+    }
+  },
+  "projectDetail": {
+    "back": "Go Back",
+    "description": "Description",
+    "implementation": "Implementation Details",
+    "duration": "Duration:",
+    "liveTest": "Live Test",
+    "next": "Next Project"
+  },
+  "sticker": {
+    "featured": "Featured Project",
+    "checkDetails": "Check all details"
+  },
+  "references": {
+    "subtitle": "IN THEIR WORDS:",
+    "title": "Colleagues' Thoughts",
+    "profile": "Profile",
+    "anika": {
+      "role": "Frontend Developer",
+      "quote": "Working with Wanja has been a great experience - his calm, supportive approach made him a fantastic asset to our team. Whenever questions or reviews came up, he always had an eye for detail and provided great feedback, while tackling complex challenges with thorough research and clean code. Wanja is an exceptionally reliable teammate, and I’d gladly work with him again anytime."
+    },
+    "anastasia": {
+      "role": "Frontend Developer",
+      "quote": "Wanja was a calm, grounding presence who brought clear structure and focus to our team. With a sharp sense for prioritization, he consistently kept us on track by separating core deliverables from nice-to-have features. This pragmatic mindset also showed in his clean, structured code, which always nailed the essentials before expanding into extras."
+    },
+    "sven": {
+      "role": "Frontend Developer",
+      "quote1": "Wanja's open and respectful communication style + his ability to stay focused and find effective solutions, even under pressure, allow him to bring a sense of balance to any team, fostering consistency, stability, and success.",
+      "quote2": "He is naturally curious, always eager to learn new things, and equally enthusiastic about sharing his knowledge with others. With him on board, a team always stays up to date."
+    }
+  },
+  "contact": {
+    "subtitle": "CONTACT ME",
+    "title": "Ready to work together?",
+    "intro1": "Encourage people to contact you and describe what role you are interested in. Express confidence in your ability to make a meaningful contribution to a team through your expertise and enthusiasm for improving your skills.",
+    "intro2": "Show interest in contributing to a new project, while highlighting the value and skills you can bring to the table.",
+    "name": {
+      "label": "What's your name?",
+      "placeholder": "Your name goes here",
+      "required": "Please enter your name.",
+      "minlength": "Your name needs at least 3 characters.",
+      "maxlength": "Max. 40 characters.",
+      "pattern": "This pattern does not reflect a real name."
+    },
+    "email": {
+      "label": "What's your email?",
+      "placeholder": "youremail@email.com",
+      "required": "Please enter your email.",
+      "invalid": "Please enter a valid email address."
+    },
+    "help": {
+      "label": "How can I help you?",
+      "placeholder": "Hi Wanja, I am interested in...",
+      "required": "Please enter your request.",
+      "minLetters": "Your request needs at least 10 letters.",
+      "maxlength": "Max. 200 characters."
+    },
+    "privacy": "I've read the privacy policy and agree to the processing of my data as outlined.",
+    "privacyRequired": "Please accept the privacy policy.",
+    "sent": "Thank you! Your message has been sent.",
+    "error": "Sending failed. Please try again later.",
+    "send": "Send",
+    "sending": "Sending"
+  },
+  "footer": {
+    "backToTop": "Back to top",
+    "legalNotice": "Legal Notice"
+  },
+  "imprint": {
+    "title": "Legal Notice",
+    "imprint": "Imprint",
+    "board": "Exploring the Board",
+    "termsTitle": "Acceptance of terms",
+    "terms": "By accessing and using Portfolio (Product), you acknowledge and agree to the following terms and conditions, and any policies, guidelines, or amendments thereto that may be presented to you from time to time. We, the listed students, may update or change the terms and conditions from time to time without notice.",
+    "scopeTitle": "Scope and ownership of the product",
+    "scope1": "Portfolio has been developed as part of a student group project in a web development bootcamp at the Developer Akademie GmbH. It has an educational purpose and is not intended for extensive personal & business usage. As such, we cannot guarantee consistent availability, reliability, accuracy, or any other aspect of quality regarding this Product.",
+    "scope2": "The design of Portfolio is owned by the Developer Akademie GmbH. Unauthorized use, reproduction, modification, distribution, or replication of the design is strictly prohibited.",
+    "rightsTitle": "Proprietary rights",
+    "rights": "Aside from the design owned by Developer Akademie GmbH, we, the listed students, retain all proprietary rights in Portfolio, including any associated copyrighted material, trademarks, and other proprietary information.",
+    "useTitle": "Use of the product",
+    "use": "Portfolio is intended to be used for lawful purposes only, in accordance with all applicable laws and regulations. Any use of Portfolio for illegal activities, or to harass, harm, threaten, or intimidate another person, is strictly prohibited. You are solely responsible for your interactions with other users of Portfolio.",
+    "disclaimerTitle": "Disclaimer of warranties and limitation of liability",
+    "disclaimer": "Portfolio is provided \"as is\" without warranty of any kind, whether express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event will we, the listed students, or the Developer Akademie, be liable for any direct, indirect, incidental, special, consequential or exemplary damages, including but not limited to, damages for loss of profits, goodwill, use, data, or other intangible losses, even if we have been advised of the possibility of such damages, arising out of or in connection with the use or performance of Portfolio.",
+    "indemnityTitle": "Indemnity",
+    "indemnity": "You agree to indemnify, defend and hold harmless us, the listed students, the Developer Akademie, and our affiliates, partners, officers, directors, agents, and employees, from and against any claim, demand, loss, damage, cost, or liability (including reasonable legal fees) arising out of or relating to your use of Portfolio and/or your breach of this Legal Notice.",
+    "contactUs": "For any questions or notices, please contact us at",
+    "date": "Date: October 5th, 2026"
+  }
+}

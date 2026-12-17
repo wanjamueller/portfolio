@@ -144,12 +144,22 @@
         z-index: 1; // stays clickable where the footer overlaps
       }
 
+      .honeypot {
+        position: absolute;
+        left: -9999px; // invisible for people, bots still find it
+      }
+
       .privacy-error {
         height: 20px;
 
-        .error {
+        .error,
+        .success {
           color: $orange;
           font-size: 1rem;
+        }
+
+        .success {
+          color: $yellow;
         }
       }
     }

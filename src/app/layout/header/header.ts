@@ -1,10 +1,12 @@
 import { Component, DOCUMENT, effect, HostListener, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map } from 'rxjs';
+import { LanguageToggle } from '../../shared/language-toggle/language-toggle';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe, LanguageToggle],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',

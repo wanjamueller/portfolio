@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -8,6 +9,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 //^[^\s@]+      one or more characters that are not a space or @  (name part)
@@ -41,12 +43,15 @@ function minLetters(min: number): ValidatorFn {
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',
 })
 export class Contact {
+  private http = inject(HttpClient);
+  status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
   contactForm = new FormGroup({
     name: new FormControl('', [
       Validators.required,
@@ -61,14 +66,35 @@ export class Contact {
     ]),
     help: new FormControl('', [Validators.required, Validators.maxLength(200), minLetters(10)]),
     privacy: new FormControl(false, [Validators.requiredTrue]),
+    website: new FormControl(''), // honeypot, stays empty
   });
 
   onSubmit() {
+    if (this.status() === 'sending') return; // no double emails
+    this.status.set('idle');
+
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched(); // shows all errors when Send is clicked too early
       return;
     }
-    console.log(this.contactForm.value);
-    this.contactForm.reset();
+
+    const { name, email, help, website } = this.contactForm.value;
+
+    if (website) return; // honeypot filled in: this is a bot
+
+    this.status.set('sending');
+    this.http
+      .post('https://wanjamueller.com/angular-projects/portfolio/api/contact.php', {
+        name,
+        email,
+        message: help, // the script expects "message"
+      })
+      .subscribe({
+        next: () => {
+          this.status.set('sent');
+          this.contactForm.reset();
+        },
+        error: () => this.status.set('error'), // the text stays in the form
+      });
   }
 }
