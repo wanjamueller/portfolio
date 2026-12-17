@@ -9,6 +9,12 @@ import { Imprint } from './layout/imprint/imprint';
 import { PROJECTS } from './layout/main/projects/projects.data';
 import { ProjectDetail } from './layout/main/projects/project-detail/project-detail';
 
+/**
+ * All routes of the portfolio.
+ *
+ * `projects/:slug` only matches slugs that exist in {@link PROJECTS}; any other URL
+ * falls through to the `**` route and redirects to the main page.
+ */
 export const routes: Routes = [
   { path: '', component: Main },
   { path: 'hero', component: Hero },

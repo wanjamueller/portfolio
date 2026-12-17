@@ -4,6 +4,9 @@ import { Project } from '../../../../interfaces/project.interface';
 import { ProjectSticker } from '../project-sticker/project-sticker';
 import { TranslatePipe } from '@ngx-translate/core';
 
+/**
+ * Preview card of one project in the projects list, linking to its detail page.
+ */
 @Component({
   imports: [RouterLink, ProjectSticker, TranslatePipe],
   selector: 'app-project-card',
@@ -11,5 +14,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './project-card.html',
 })
 export class ProjectCard {
+  /** The project to show. */
   project = input.required<Project>();
 }

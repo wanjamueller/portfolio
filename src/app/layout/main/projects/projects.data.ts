@@ -1,6 +1,10 @@
 import { Project } from '../../../interfaces/project.interface';
 
 // projects/projects.data.ts
+/**
+ * All portfolio projects, in display order.
+ * Text fields hold translation keys, see {@link Project}.
+ */
 export const PROJECTS: Project[] = [
   {
     slug: 'join',

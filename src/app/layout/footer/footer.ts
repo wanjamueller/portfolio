@@ -4,6 +4,11 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map } from 'rxjs';
 
+/**
+ * Site footer with logo, copyright, legal notice link and social links.
+ *
+ * Switches to a light version on the imprint page and to blended text on project pages.
+ */
 @Component({
   imports: [RouterLink, TranslatePipe],
   selector: 'app-footer',
@@ -11,8 +16,10 @@ import { filter, map } from 'rxjs';
   templateUrl: './footer.html',
 })
 export class Footer {
+  /** Angular router, used to react to navigation. */
   private router = inject(Router);
 
+  /** Current URL, updated after every finished navigation. */
   // invert method to show footer in $black when background is white
   private url = toSignal(
     // creates a signal that always holds the current URL
@@ -24,8 +31,10 @@ export class Footer {
     { initialValue: this.router.url }, // value to use before the first navigation has finished (e.g. right after a reload)
   );
 
+  /** `true` on the imprint page → light footer with dark text. */
   onImprint = computed(() => this.url().startsWith('/imprint')); // true on the imprint page; recalculates automatically whenever url changes
 
+  /** `true` on project detail pages (route data `project: true`) → blended text. */
   onProject = toSignal(
     // same logic as in the header: true when the active route has data: { project: true }
     this.router.events.pipe(
