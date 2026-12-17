@@ -1,0 +1,11 @@
+{
+  "header": {
+    "switchLanguage": "Sprache wechseln",
+    "nav": {
+      "about": "Über mich",
+      "skills": "Skills",
+      "projects": "Projekte",
+      "contact": "Kontakt"
+    }
+  }
+}
