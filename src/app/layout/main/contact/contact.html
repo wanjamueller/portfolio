@@ -118,7 +118,8 @@
           }
         }
       </div>
-      <button type="submit" [disabled]="status() === 'sending'">
+      <!-- only active when all fields are valid and the privacy policy is accepted -->
+      <button type="submit" [disabled]="contactForm.invalid || status() === 'sending'">
         {{ (status() === 'sending' ? 'contact.sending' : 'contact.send') | translate }}
       </button>
     </form>
