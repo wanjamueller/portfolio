@@ -1,3 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
 @use '../public/assets/styles/base/fonts';
 @use '../public/assets/styles/base/standard';
+@use '@angular/cdk' as cdk;
+
+// CDK overlay styles: needed by the privacy dialog (backdrop, centring, scroll lock)
+@include cdk.overlay();
+
+.cdk-dialog-container:focus {
+  outline: none; // the dialog itself gets focus when it opens
+}
+
+// backdrop behind the privacy dialog: a little darker and blurred
+.privacy-backdrop {
+  background-color: rgba(14, 16, 19, 0.5);
+  backdrop-filter: blur(4px);
+}

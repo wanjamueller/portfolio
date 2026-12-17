@@ -1,0 +1,8 @@
+@use '../../legal-text' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; // same spacing as the sections of the legal pages
+  @include legal-text;
+}

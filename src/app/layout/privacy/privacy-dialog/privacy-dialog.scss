@@ -1,0 +1,68 @@
+@use '../../../../../public/assets/styles/base/' as *;
+@use '../../legal-text' as *;
+
+$gap: 30px; // between "Go Back" and the title, and between the date and "Go Back"
+
+:host {
+  display: block;
+  border-radius: 24px;
+  overflow: hidden; // clips the dark header to the rounded corners
+  background-color: $off-white;
+  color: $black;
+}
+
+// only the inside scrolls, so the rounded corners stay in place
+.dialog-scroll {
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain; // scrolling never passes on to the page behind
+}
+
+// dark torn-paper header, like on the imprint and the privacy page
+.dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+  padding: 48px 72px 160px;
+  background-image: url('../../../../../public/assets/img/01_backgrounds/02_skills.webp');
+  background-size: cover;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  color: $off-white;
+
+  h2 {
+    hyphens: auto; // long German words like "Datenschutzerklärung" break on small screens
+    overflow-wrap: break-word;
+  }
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+  padding: $gap 72px 48px; // a little air below the torn edge
+}
+
+// "Go Back" buttons: look like the links on the privacy page
+.back {
+  @include back-link;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: calcClamp(16, 18, 1440, 769); // same size as the links
+  cursor: pointer;
+
+  &--light {
+    color: $off-white; // on the dark header
+  }
+}
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .dialog-header {
+    padding: 32px 16px 120px;
+  }
+
+  .dialog-body {
+    padding: $gap 16px 32px;
+  }
+}

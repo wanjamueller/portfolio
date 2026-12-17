@@ -1,5 +1,6 @@
 // Shared layout of the legal pages: imprint and privacy policy.
 @use '../../../public/assets/styles/base/variables' as *;
+@use 'legal-text' as *;
 
 .legal-wrapper {
   .background {
@@ -25,30 +26,11 @@
     flex-direction: column;
     gap: 30px;
 
-    h4,
-    a {
-      color: $blue;
-    }
+    @include legal-text;
 
-    // "Go Back" links, styled like the one on the project pages
+    // "Go Back" links
     .back {
-      align-self: flex-start; // only as wide as its content
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: $black; // bottom link, on the light background
-      font-weight: $bold-weight;
-      transition: color 0.2s ease;
-
-      img {
-        width: 24px;
-        height: 24px;
-      }
-
-      &:hover,
-      &:focus-visible {
-        color: $orange;
-      }
+      @include back-link;
     }
 
     .legal-header {
@@ -62,11 +44,6 @@
         top: 136px;
         left: 0;
         color: $off-white;
-
-        &:hover,
-        &:focus-visible {
-          color: $orange;
-        }
       }
 
       h2 {
@@ -75,24 +52,6 @@
       }
     }
 
-    .address {
-      ul {
-        padding: 30px 0px 0px 15px;
-      }
-    }
-
-    // a block with several lines or paragraphs
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .signature {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-    }
   }
 }
 

@@ -8,67 +8,7 @@
       </a>
       <h2 id="privacy-title">{{ 'privacy.title' | translate }}</h2>
     </div>
-    <div class="legal-section">
-      <p>{{ 'privacy.intro' | translate }}</p>
-    </div>
-    <div class="legal-section address">
-      <h4>{{ 'privacy.controllerTitle' | translate }}</h4>
-      <ul>
-        <li>Wanja Mueller</li>
-        <li>Viehtrft 24</li>
-        <li>10247 Berlin</li>
-        <li><a href="mailto:me@wanjamueller.com">me@wanjamueller.com</a></li>
-      </ul>
-    </div>
-    <div class="legal-section">
-      <h4>{{ 'privacy.overviewTitle' | translate }}</h4>
-      <p>{{ 'privacy.overview' | translate }}</p>
-    </div>
-    <div class="legal-section stack">
-      <h4>{{ 'privacy.hostingTitle' | translate }}</h4>
-      <p>{{ 'privacy.hosting1' | translate }}</p>
-      <p>{{ 'privacy.hosting2' | translate }}</p>
-      <p>{{ 'privacy.hosting3' | translate }}</p>
-    </div>
-    <div class="legal-section">
-      <h4>{{ 'privacy.sslTitle' | translate }}</h4>
-      <p>{{ 'privacy.ssl' | translate }}</p>
-    </div>
-    <div class="legal-section stack">
-      <h4>{{ 'privacy.contactTitle' | translate }}</h4>
-      <p>{{ 'privacy.contact1' | translate }}</p>
-      <p>{{ 'privacy.contact2' | translate }}</p>
-      <p>{{ 'privacy.contact3' | translate }}</p>
-    </div>
-    <div class="legal-section">
-      <h4>{{ 'privacy.storageTitle' | translate }}</h4>
-      <p>{{ 'privacy.storage' | translate }}</p>
-    </div>
-    <div class="legal-section">
-      <h4>{{ 'privacy.fontsTitle' | translate }}</h4>
-      <p>{{ 'privacy.fonts' | translate }}</p>
-    </div>
-    <div class="legal-section">
-      <h4>{{ 'privacy.linksTitle' | translate }}</h4>
-      <p>{{ 'privacy.links' | translate }}</p>
-    </div>
-    <div class="legal-section stack">
-      <h4>{{ 'privacy.rightsTitle' | translate }}</h4>
-      <p>{{ 'privacy.rights1' | translate }}</p>
-      <p>{{ 'privacy.rights2' | translate }}</p>
-      <p>{{ 'privacy.rights3' | translate }}</p>
-    </div>
-    <div class="legal-section">
-      <h4>{{ 'privacy.objectionTitle' | translate }}</h4>
-      <p>{{ 'privacy.objection' | translate }}</p>
-    </div>
-    <div class="signature">
-      <p>
-        {{ 'privacy.contactUs' | translate }}
-        <a href="mailto:me@wanjamueller.com">me@wanjamueller.com</a>.
-      </p>
-      <p>{{ 'privacy.date' | translate }}</p>
-    </div>
+    <app-privacy-content />
     <a class="back" routerLink="/" fragment="contact">
       <img src="./assets/img/00_hand-drawn-lines/03_portfolio/arrow-left.webp" alt="" />
       <span>{{ 'privacy.back' | translate }}</span>

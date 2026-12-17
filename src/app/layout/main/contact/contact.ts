@@ -9,8 +9,9 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Dialog } from '@angular/cdk/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
+import { PrivacyDialog } from '../../privacy/privacy-dialog/privacy-dialog';
 
 /** Email check: name part, one @, domain, dot and a top-level domain of at least 2 letters. */
 const emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
@@ -56,7 +57,7 @@ function minLetters(min: number): ValidatorFn {
  * Contact section with a validated form that sends the message to `contact.php` by email.
  */
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',
@@ -64,6 +65,8 @@ function minLetters(min: number): ValidatorFn {
 export class Contact {
   /** HTTP client used to send the form to the PHP script. */
   private http = inject(HttpClient);
+  /** CDK dialog service, used to show the privacy policy on top of the form. */
+  private dialog = inject(Dialog);
   /** Sending state, shown below the form: idle, sending, sent or error. */
   status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
@@ -84,6 +87,24 @@ export class Contact {
     privacy: new FormControl(false, [Validators.requiredTrue]),
     website: new FormControl(''), // honeypot, stays empty
   });
+
+  /**
+   * Opens the privacy policy in a dialog instead of leaving the page, so the form keeps its input.
+   * Ctrl/Cmd/Shift clicks are left alone, so the link can still open the full page in a new tab.
+   *
+   * @param event - Click on the privacy policy link.
+   */
+  openPrivacy(event: MouseEvent) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    this.dialog.open(PrivacyDialog, {
+      width: 'calc(100% - 32px)',
+      maxWidth: '1000px',
+      ariaLabelledBy: 'privacy-dialog-title',
+      autoFocus: 'dialog', // start at the top of the dialog, not on the first button
+      backdropClass: 'privacy-backdrop', // darkened and blurred, see styles.scss
+    });
+  }
 
   /**
    * Validates and sends the form.

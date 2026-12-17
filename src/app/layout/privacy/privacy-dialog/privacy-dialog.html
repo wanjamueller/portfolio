@@ -1,0 +1,16 @@
+<div class="dialog-scroll">
+  <div class="dialog-header">
+    <button type="button" class="back back--light" (click)="close()">
+      <img src="./assets/img/00_hand-drawn-lines/03_portfolio/arrow-left.webp" alt="" />
+      <span>{{ 'privacy.back' | translate }}</span>
+    </button>
+    <h2 id="privacy-dialog-title">{{ 'privacy.title' | translate }}</h2>
+  </div>
+  <div class="dialog-body">
+    <app-privacy-content />
+    <button type="button" class="back" (click)="close()">
+      <img src="./assets/img/00_hand-drawn-lines/03_portfolio/arrow-left.webp" alt="" />
+      <span>{{ 'privacy.back' | translate }}</span>
+    </button>
+  </div>
+</div>
