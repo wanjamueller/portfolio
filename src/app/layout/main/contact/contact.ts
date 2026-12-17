@@ -77,12 +77,17 @@ export class Contact {
       return;
     }
 
+    const { name, email, help, website } = this.contactForm.value;
+
+    if (website) return; // honeypot filled in: this is a bot
+
     this.status.set('sending');
     this.http
-      .post(
-        'https://wanjamueller.com/angular-projects/portfolio/api/contact.php',
-        this.contactForm.value,
-      )
+      .post('https://wanjamueller.com/angular-projects/portfolio/api/contact.php', {
+        name,
+        email,
+        message: help, // the script expects "message"
+      })
       .subscribe({
         next: () => {
           this.status.set('sent');

@@ -1,83 +1,87 @@
 <?php
-declare(strict_types=1);
 
-const MAIL_TO = 'me@wanjamueller.com';
-const MAIL_FROM = 'portfolio@wanjamueller.com'; // your own domain, never the visitor's
+// CORS headers (for Angular / frontend apps)
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Content-Type: application/json; charset=utf-8");
 
-header('Content-Type: application/json; charset=utf-8');
+$siteEmail = "me@wanjamueller.com";
 
-function respond(int $status): never
-{
-    http_response_code($status);
-    echo json_encode(['ok' => $status === 200]);
-    exit;
+switch ($_SERVER['REQUEST_METHOD']) {
+
+    case 'OPTIONS':
+        // Preflight request
+        http_response_code(200);
+        exit;
+
+    case 'POST':
+        // Read raw JSON payload
+        $json = file_get_contents('php://input');
+        $params = json_decode($json);
+
+        // Saubere JSON-Fehlerprüfung
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Invalid JSON']);
+            exit;
+        }
+
+        $email = $params->email ?? '';
+        $name = $params->name ?? '';
+        $userMessage = $params->message ?? '';
+
+        // Basic validation
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || empty($name) || empty($userMessage)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Invalid input data']);
+            exit;
+        }
+
+        // Sanitize content
+        $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+        $safeMessage = nl2br(htmlspecialchars($userMessage, ENT_QUOTES, 'UTF-8'));
+
+        // Empfängeradresse (nutzt die oben definierte Mail)
+        $recipient = $siteEmail; 
+        $subject = 'Website Contact Form';
+
+        $mailBody = "
+            <strong>Name:</strong> {$safeName}<br>
+            <strong>Email:</strong> {$safeEmail}<br><br>
+            <strong>Message:</strong><br>
+            {$safeMessage}
+        ";
+
+        // Mail headers
+        $headers = [];
+        $headers[] = 'MIME-Version: 1.0';
+        $headers[] = 'Content-type: text/html; charset=utf-8';
+        $headers[] = 'From: Website Kontakt <' . $siteEmail . '>'; 
+        $headers[] = 'Reply-To: ' . $email;
+        $headers[] = 'Return-Path: ' . $siteEmail; 
+
+        // Send mail
+        $success = mail(
+            $recipient,
+            $subject,
+            $mailBody,
+            implode("\r\n", $headers),
+            '-f ' . $siteEmail 
+        );
+
+        if ($success) {
+            echo json_encode(['success' => true]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => 'Mail delivery failed']);
+        }
+
+        break;
+
+    default:
+        http_response_code(405);
+        echo json_encode(['success' => false, 'error' => 'Method not allowed']);
+        exit;
 }
-
-// reads one field, removes line breaks and other control characters
-function field(array $data, string $key): string
-{
-    $value = $data[$key] ?? '';
-    return is_string($value) ? trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $value)) : '';
-}
-
-// sites that may use this script from another domain
-$allowedOrigins = [
-    'https://wanjamueller.developerakademie.net',
-    'http://localhost:4200',
-];
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-    header('Access-Control-Allow-Headers: Content-Type');
-    header('Vary: Origin');
-}
-
-// the browser asks for permission first, before it sends the form
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    respond(200);
-}
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    respond(405);
-}
-
-$data = json_decode((string) file_get_contents('php://input'), true);
-if (!is_array($data)) {
-    respond(400);
-}
-
-// honeypot: people never see this field, only bots fill it in
-if (field($data, 'website') !== '') {
-    respond(200);
-}
-
-$name = field($data, 'name');
-$email = field($data, 'email');
-$message = field($data, 'help');
-
-// check everything again: anyone can call this file without your form
-$valid = preg_match('/^.{3,40}$/u', $name)
-    && filter_var($email, FILTER_VALIDATE_EMAIL)
-    && preg_match('/^.{10,200}$/u', $message)
-    && ($data['privacy'] ?? false) === true;
-
-if (!$valid) {
-    respond(422);
-}
-
-$sent = mail(
-    MAIL_TO,
-    'New message from your portfolio',
-    chunk_split(base64_encode("Name: $name\nEmail: $email\n\n$message\n")),
-    [
-        'From' => 'Portfolio <' . MAIL_FROM . '>',
-        'Reply-To' => $email, // "Reply" in your inbox answers the visitor
-        'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=utf-8',
-        'Content-Transfer-Encoding' => 'base64',
-    ],
-    '-f' . MAIL_FROM
-);
-
-respond($sent ? 200 : 500);
