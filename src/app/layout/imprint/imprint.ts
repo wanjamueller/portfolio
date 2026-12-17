@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Legal notice page (Impressum). All texts come from the `imprint` translation keys.
  */
 @Component({
-  imports: [RouterLink, TranslatePipe],
+  imports: [TranslatePipe],
   selector: 'app-imprint',
   styleUrl: '../legal.scss',
   templateUrl: './imprint.html',
