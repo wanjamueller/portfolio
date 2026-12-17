@@ -4,7 +4,7 @@
   [class.project]="onProject()"
   [class.menu-open]="menuOpen()"
 >
-  <a routerLink="/" fragment="hero" class="logo" (click)="closeMenu()" aria-label="Home"></a>
+  <a routerLink="/" fragment="hero" class="logo" (click)="closeMenu()" [attr.aria-label]="'header.home' | translate"></a>
   <app-language-toggle />
   <!-- burger: only visible ≤ 768px -->
   <button
@@ -16,10 +16,10 @@
     aria-controls="mobile-menu"
     [attr.aria-label]="(menuOpen() ? 'header.closeMenu' : 'header.openMenu') | translate"
   >
-    <svg class="icon icon--menu"><use href="assets/icons/icons.svg#menu"></use></svg>
-    <svg class="icon icon--menu-hover"><use href="assets/icons/icons.svg#menu-hover"></use></svg>
-    <svg class="icon icon--close"><use href="assets/icons/icons.svg#close"></use></svg>
-    <svg class="icon icon--close-hover"><use href="assets/icons/icons.svg#close-hover"></use></svg>
+    <svg aria-hidden="true" class="icon icon--menu"><use href="assets/icons/icons.svg#menu"></use></svg>
+    <svg aria-hidden="true" class="icon icon--menu-hover"><use href="assets/icons/icons.svg#menu-hover"></use></svg>
+    <svg aria-hidden="true" class="icon icon--close"><use href="assets/icons/icons.svg#close"></use></svg>
+    <svg aria-hidden="true" class="icon icon--close-hover"><use href="assets/icons/icons.svg#close-hover"></use></svg>
   </button>
 </header>
 
@@ -42,7 +42,7 @@
 </nav>
 
 <!-- 2) what you CLICK: real links + markers, text transparent -->
-<nav class="nav nav--links">
+<nav class="nav nav--links" [attr.aria-label]="'header.mainNav' | translate">
   <ul>
     <li>
       <a routerLink="/" fragment="about"
@@ -71,7 +71,7 @@
   </ul>
 </nav>
 <div id="mobile-menu" class="mobile-menu" [class.open]="menuOpen()">
-  <nav>
+  <nav [attr.aria-label]="'header.mainNav' | translate">
     <a routerLink="/" fragment="about" (click)="closeMenu()">{{
       'header.nav.about' | translate
     }}</a>
@@ -90,13 +90,13 @@
 
   <div class="socials">
     <a href="https://www.linkedin.com/in/wanjamueller/" target="_blank" aria-label="LinkedIn">
-      <svg><use href="assets/icons/icons.svg#linkedin"></use></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#linkedin"></use></svg>
     </a>
     <a href="https://github.com/wanjamueller" target="_blank" aria-label="GitHub">
-      <svg><use href="assets/icons/icons.svg#github"></use></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#github"></use></svg>
     </a>
     <a href="mailto:me@wanjamueller.com" aria-label="Email">
-      <svg viewBox="0 0 24 20"><use href="assets/icons/icons.svg#mail"></use></svg>
+      <svg viewBox="0 0 24 20" aria-hidden="true"><use href="assets/icons/icons.svg#mail"></use></svg>
     </a>
   </div>
 </div>

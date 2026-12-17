@@ -8,7 +8,10 @@
       "skills": "Skills",
       "projects": "Projects",
       "contact": "Contact"
-    }
+    },
+    "home": "Home",
+    "mainNav": "Main navigation",
+    "language": "Language"
   },
   "hero": {
     "portraitAlt": "Portrait of Wanja Mueller",

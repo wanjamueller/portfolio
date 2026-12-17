@@ -1,11 +1,11 @@
-<section class="project-wrapper">
+<section class="project-wrapper" aria-labelledby="project-title">
   <a class="back" routerLink="/" fragment="projects">
     <img src="./assets/img/00_hand-drawn-lines/03_portfolio/arrow-left.webp" alt="" />
     <span>{{ 'projectDetail.back' | translate }}</span>
   </a>
 
   <div class="project-details">
-    <h2>
+    <h2 id="project-title">
       {{ project().title }}
       <img class="brush-line" src="./assets/img/00_hand-drawn-lines/01_about-me/line.webp" alt="" />
     </h2>
@@ -18,9 +18,9 @@
       <p>{{ project().implementation | translate }}</p>
     </div>
     <p><strong>{{ 'projectDetail.duration' | translate }}</strong> {{ project().duration | translate }}</p>
-    <div class="skills">
+    <div class="skills" role="list">
       @for (skill of project().skills; track skill.name) {
-        <div class="skill">
+        <div class="skill" role="listitem">
           <svg aria-hidden="true">
             <use [attr.href]="'./assets/icons/icons.svg#' + skill.icon"></use>
           </svg>
@@ -36,12 +36,16 @@
       <app-project-sticker [featured]="project().featured ?? false" aria-hidden="true" />
     </div>
     <div class="project-links">
-      <a [href]="project().githubUrl" target="_blank" rel="noopener">GitHub</a>
-      <a [href]="project().liveUrl" target="_blank" rel="noopener">{{ 'projectDetail.liveTest' | translate }}</a>
+      <a [href]="project().githubUrl" target="_blank" rel="noopener" [attr.aria-label]="'GitHub: ' + project().title">GitHub</a>
+      <a [href]="project().liveUrl" target="_blank" rel="noopener" [attr.aria-label]="('projectDetail.liveTest' | translate) + ': ' + project().title">{{ 'projectDetail.liveTest' | translate }}</a>
     </div>
   </div>
 
-  <a class="forward" [routerLink]="['/projects', nextProject().slug]">
+  <a
+    class="forward"
+    [routerLink]="['/projects', nextProject().slug]"
+    [attr.aria-label]="('projectDetail.next' | translate) + ': ' + nextProject().title"
+  >
     <span>{{ 'projectDetail.next' | translate }}</span>
     <img src="./assets/img/00_hand-drawn-lines/03_portfolio/arrow-right.webp" alt="" />
   </a>
