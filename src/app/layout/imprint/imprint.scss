@@ -61,3 +61,13 @@
     }
   }
 }
+
+@media screen and (max-width: 768px), screen and (max-width: 1024px) and (orientation: portrait) {
+  .imprint-wrapper {
+    .imprint-content {
+      max-width: calc(560px + 32px); // 560px text, same as the footer and the main page sections
+      margin-inline: auto;
+      padding: 0 16px; // same side gap as the footer
+    }
+  }
+}
