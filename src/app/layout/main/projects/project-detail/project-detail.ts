@@ -2,9 +2,10 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PROJECTS } from '../projects.data';
 import { ProjectSticker } from '../project-sticker/project-sticker';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
-  imports: [RouterLink, ProjectSticker],
+  imports: [RouterLink, ProjectSticker, TranslatePipe],
   selector: 'app-project-detail',
   styleUrl: './project-detail.scss',
   templateUrl: './project-detail.html',

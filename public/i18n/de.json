@@ -1,11 +1,142 @@
 {
   "header": {
     "switchLanguage": "Sprache wechseln",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
     "nav": {
       "about": "Über mich",
       "skills": "Skills",
       "projects": "Projekte",
       "contact": "Kontakt"
     }
+  },
+  "hero": {
+    "portraitAlt": "Porträt von Wanja Mueller",
+    "hello": "Hallo Welt",
+    "helloHover": "Hi, ich bin Wanja Mueller",
+    "getInTouch": "Kontakt aufnehmen"
+  },
+  "about": {
+    "based": "Wohnhaft in Berlin",
+    "onsite": "Offen für Arbeit vor Ort",
+    "remote": "Offen für Remote-Arbeit",
+    "subtitle": "WER IST WANJA?",
+    "title": "Über mich",
+    "text": "Hallo, ich bin Karl. Schreib hier etwas über dich, das mit IT zu tun hat. Warum programmierst du mit Leidenschaft? Was inspiriert dich, deine Programmierkenntnisse zu verbessern? Lernst du aus jeder Herausforderung, während du nach der effizientesten oder elegantesten Lösung suchst?",
+    "collaborate": "Lass uns zusammenarbeiten und gemeinsam etwas Besonderes schaffen!",
+    "talk": "Lass uns reden"
+  },
+  "skills": {
+    "subtitle": "MEIN STACK",
+    "title": "Skills",
+    "intro": "Eine kurze Einführung in deine Skills. Zeig deine Erfahrung mit verschiedenen Frontend-Technologien und betone, dass du offen dafür bist, Neues zu lernen und dich an neue Technologien anzupassen.",
+    "peelLabel": "Sticker abziehen",
+    "interested": "Außerdem möchte ich mich hier einarbeiten:",
+    "pull": "Zum Abziehen ziehen"
+  },
+  "projects": {
+    "subtitle": "MEINE ARBEIT",
+    "title": "Projekte",
+    "intro": "Schau dir meine Projekte an und probier sie aus. Sie zeigen, wie ich responsive, nutzerfreundliche Anwendungen mit effizientem Code umsetze.",
+    "detailsButton": "Projektdetails",
+    "join": {
+      "description": "Aufgabenmanager nach dem Kanban-Prinzip. Erstelle und organisiere Aufgaben per Drag-and-drop und weise Personen und Kategorien zu.",
+      "imageAlt": "Screenshot von Join",
+      "implementation": "Kurzer Text, der deine Rolle oder den Arbeitsablauf in diesem Projekt beschreibt. Zeig Recruitern, wie du selbstständig oder im Team strukturiert arbeitest.",
+      "duration": "5 Wochen"
+    },
+    "pollo": {
+      "description": "Jump-and-Run-Spiel mit objektorientiertem Ansatz. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen das verrückte Huhn zu kämpfen.",
+      "imageAlt": "Screenshot von El Pollo Loco",
+      "implementation": "Kurzer Text, der deine Rolle oder den Arbeitsablauf in diesem Projekt beschreibt. Zeig Recruitern, wie du selbstständig oder im Team strukturiert arbeitest.",
+      "duration": "3 Wochen"
+    }
+  },
+  "projectDetail": {
+    "back": "Zurück",
+    "description": "Beschreibung",
+    "implementation": "Umsetzung",
+    "duration": "Dauer:",
+    "liveTest": "Live-Test",
+    "next": "Nächstes Projekt"
+  },
+  "sticker": {
+    "featured": "Top-Projekt",
+    "checkDetails": "Alle Details ansehen"
+  },
+  "references": {
+    "subtitle": "IN IHREN WORTEN:",
+    "title": "Das sagen Kolleg:innen",
+    "profile": "Profil",
+    "anika": {
+      "role": "Frontend-Entwicklerin",
+      "quote": "Die Zusammenarbeit mit Wanja war eine tolle Erfahrung – mit seiner ruhigen, unterstützenden Art war er eine echte Bereicherung für unser Team. Bei Fragen oder Reviews hatte er immer ein Auge fürs Detail und gab hilfreiches Feedback, und komplexe Aufgaben löste er mit gründlicher Recherche und sauberem Code. Wanja ist ein außergewöhnlich zuverlässiger Teamkollege, und ich würde jederzeit gern wieder mit ihm arbeiten."
+    },
+    "anastasia": {
+      "role": "Frontend-Entwicklerin",
+      "quote": "Wanja war ein ruhiger, ausgleichender Pol, der unserem Team klare Struktur und Fokus gab. Mit einem guten Gespür für Prioritäten hielt er uns stets auf Kurs, indem er die wichtigsten Ergebnisse von Nice-to-have-Features trennte. Diese pragmatische Haltung zeigte sich auch in seinem sauberen, strukturierten Code, der immer erst das Wesentliche umsetzte, bevor Extras dazukamen."
+    },
+    "sven": {
+      "role": "Frontend-Entwickler",
+      "quote1": "Wanjas offene und respektvolle Kommunikation sowie seine Fähigkeit, auch unter Druck fokussiert zu bleiben und wirksame Lösungen zu finden, bringen Ausgeglichenheit in jedes Team und fördern Beständigkeit, Stabilität und Erfolg.",
+      "quote2": "Er ist von Natur aus neugierig, lernt gern Neues und teilt sein Wissen genauso begeistert mit anderen. Mit ihm an Bord bleibt ein Team immer auf dem neuesten Stand."
+    }
+  },
+  "contact": {
+    "subtitle": "KONTAKT",
+    "title": "Lust auf Zusammenarbeit?",
+    "intro1": "Lade Leute ein, dich zu kontaktieren, und beschreibe, welche Rolle dich interessiert. Zeig, dass du mit deinem Fachwissen und deiner Begeisterung fürs Weiterlernen einen echten Beitrag in einem Team leisten kannst.",
+    "intro2": "Zeig Interesse daran, an einem neuen Projekt mitzuarbeiten, und mach deutlich, welchen Mehrwert und welche Skills du mitbringst.",
+    "name": {
+      "label": "Wie heißt du?",
+      "placeholder": "Dein Name",
+      "required": "Bitte gib deinen Namen ein.",
+      "minlength": "Dein Name braucht mindestens 3 Zeichen.",
+      "maxlength": "Max. 40 Zeichen.",
+      "pattern": "Das sieht nicht nach einem echten Namen aus."
+    },
+    "email": {
+      "label": "Wie lautet deine E-Mail-Adresse?",
+      "placeholder": "deine-email@email.com",
+      "required": "Bitte gib deine E-Mail-Adresse ein.",
+      "invalid": "Bitte gib eine gültige E-Mail-Adresse ein."
+    },
+    "help": {
+      "label": "Wie kann ich dir helfen?",
+      "placeholder": "Hi Wanja, ich interessiere mich für...",
+      "required": "Bitte gib dein Anliegen ein.",
+      "minLetters": "Dein Anliegen braucht mindestens 10 Buchstaben.",
+      "maxlength": "Max. 200 Zeichen."
+    },
+    "privacy": "Ich habe die Datenschutzerklärung gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.",
+    "privacyRequired": "Bitte akzeptiere die Datenschutzerklärung.",
+    "sent": "Danke! Deine Nachricht wurde gesendet.",
+    "error": "Senden fehlgeschlagen. Bitte versuch es später noch einmal.",
+    "send": "Senden",
+    "sending": "Wird gesendet"
+  },
+  "footer": {
+    "backToTop": "Nach oben",
+    "legalNotice": "Impressum"
+  },
+  "imprint": {
+    "title": "Impressum",
+    "imprint": "Angaben gemäß § 5 DDG",
+    "board": "Kontakt",
+    "termsTitle": "Annahme der Bedingungen",
+    "terms": "Durch den Zugriff auf und die Nutzung von Portfolio (Produkt) erkennst du die folgenden Bedingungen sowie alle Richtlinien oder Änderungen an, die dir von Zeit zu Zeit mitgeteilt werden können. Wir, die genannten Studierenden, können die Bedingungen jederzeit ohne vorherige Ankündigung aktualisieren oder ändern.",
+    "scopeTitle": "Umfang und Eigentum des Produkts",
+    "scope1": "Portfolio wurde im Rahmen eines studentischen Gruppenprojekts in einem Webentwicklungs-Bootcamp der Developer Akademie GmbH entwickelt. Es dient Lernzwecken und ist nicht für eine umfangreiche private oder geschäftliche Nutzung gedacht. Daher können wir keine dauerhafte Verfügbarkeit, Zuverlässigkeit, Richtigkeit oder sonstige Qualität dieses Produkts garantieren.",
+    "scope2": "Das Design von Portfolio ist Eigentum der Developer Akademie GmbH. Die unbefugte Nutzung, Vervielfältigung, Änderung, Verbreitung oder Nachbildung des Designs ist streng untersagt.",
+    "rightsTitle": "Eigentumsrechte",
+    "rights": "Mit Ausnahme des Designs, das der Developer Akademie GmbH gehört, behalten wir, die genannten Studierenden, alle Eigentumsrechte an Portfolio, einschließlich aller urheberrechtlich geschützten Inhalte, Marken und sonstigen geschützten Informationen.",
+    "useTitle": "Nutzung des Produkts",
+    "use": "Portfolio darf nur zu rechtmäßigen Zwecken und im Einklang mit allen geltenden Gesetzen und Vorschriften genutzt werden. Jede Nutzung von Portfolio für illegale Aktivitäten oder um andere Personen zu belästigen, zu schädigen, zu bedrohen oder einzuschüchtern, ist streng untersagt. Für deine Interaktionen mit anderen Nutzer:innen von Portfolio bist du allein verantwortlich.",
+    "disclaimerTitle": "Gewährleistungsausschluss und Haftungsbeschränkung",
+    "disclaimer": "Portfolio wird „wie besehen“ und ohne ausdrückliche oder stillschweigende Gewährleistung jeglicher Art bereitgestellt, einschließlich, aber nicht beschränkt auf die stillschweigende Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten Dritter. In keinem Fall haften wir, die genannten Studierenden, oder die Developer Akademie für direkte, indirekte, zufällige, besondere, Folge- oder Strafschäden, einschließlich, aber nicht beschränkt auf Schäden durch entgangenen Gewinn, Verlust von Goodwill, Nutzung, Daten oder sonstige immaterielle Verluste, selbst wenn wir auf die Möglichkeit solcher Schäden hingewiesen wurden, die sich aus oder im Zusammenhang mit der Nutzung oder Leistung von Portfolio ergeben.",
+    "indemnityTitle": "Freistellung",
+    "indemnity": "Du erklärst dich bereit, uns, die genannten Studierenden, die Developer Akademie sowie unsere verbundenen Unternehmen, Partner, leitenden Angestellten, Geschäftsführer, Vertreter und Mitarbeitenden von allen Ansprüchen, Forderungen, Verlusten, Schäden, Kosten oder Haftungen (einschließlich angemessener Anwaltskosten) freizustellen, zu verteidigen und schadlos zu halten, die sich aus deiner Nutzung von Portfolio und/oder deinem Verstoß gegen dieses Impressum ergeben oder damit zusammenhängen.",
+    "contactUs": "Bei Fragen oder Hinweisen erreichst du uns unter",
+    "date": "Stand: 5. Oktober 2026"
   }
 }
