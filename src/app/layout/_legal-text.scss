@@ -1,0 +1,50 @@
+// Shared text styles of the legal pages and the privacy dialog.
+@use '../../../public/assets/styles/base/variables' as *;
+
+/// Headings, links and blocks inside the legal texts.
+@mixin legal-text {
+  h4,
+  a {
+    color: $blue;
+  }
+
+  .address {
+    ul {
+      padding: 30px 0px 0px 15px;
+    }
+  }
+
+  // a block with several lines or paragraphs
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .signature {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+/// "Go Back" link or button, styled like the one on the project pages.
+@mixin back-link($color: $black) {
+  align-self: flex-start; // only as wide as its content
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $color;
+  font-weight: $bold-weight;
+  transition: color 0.2s ease;
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $orange;
+  }
+}

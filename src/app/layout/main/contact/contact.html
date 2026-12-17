@@ -95,7 +95,7 @@
         </div>
         <span id="privacy-text"
           >{{ 'contact.privacyBefore' | translate
-          }}<a routerLink="/privacy">{{ 'contact.privacyLink' | translate }}</a
+          }}<a href="/privacy" (click)="openPrivacy($event)">{{ 'contact.privacyLink' | translate }}</a
           >{{ 'contact.privacyAfter' | translate }}</span
         >
       </div>
