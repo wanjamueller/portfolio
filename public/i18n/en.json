@@ -45,13 +45,13 @@
     "join": {
       "description": "Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.",
       "imageAlt": "Join screenshot",
-      "implementation": "Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.",
+      "implementation": "Developed in a team of four over five weeks. We split the app into features, from login and contacts to the drag-and-drop board, and brought them together with Git. I worked on the Angular frontend and its connection to Supabase, and learned how much clear communication and clean code matter in a team.",
       "duration": "5 weeks"
     },
     "pollo": {
       "description": "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
       "imageAlt": "El Pollo Loco screenshot",
-      "implementation": "Short text that describes your role or the workflow for this specific project. Let a recruiter know more about your knowledge and ability to work independently or collaboratively in a structured way.",
+      "implementation": "Built on my own in three weeks with plain JavaScript and the HTML5 canvas, without a framework or game engine. I planned a class structure in which every game object inherits from shared base classes, then added physics, collision detection, sound and touch controls step by step. The project taught me to structure larger code cleanly and to think in objects.",
       "duration": "3 weeks"
     }
   },

@@ -45,13 +45,13 @@
     "join": {
       "description": "Aufgabenmanager nach dem Kanban-Prinzip. Erstelle und organisiere Aufgaben per Drag-and-drop und weise Personen und Kategorien zu.",
       "imageAlt": "Screenshot von Join",
-      "implementation": "Kurzer Text, der deine Rolle oder den Arbeitsablauf in diesem Projekt beschreibt. Zeig Recruitern, wie du selbstständig oder im Team strukturiert arbeitest.",
+      "implementation": "In fünf Wochen im Team zu viert entwickelt. Wir haben die App in Features aufgeteilt, vom Login über die Kontakte bis zum Drag-and-drop-Board, und sie über Git zusammengeführt. Ich habe am Angular-Frontend und an der Anbindung an Supabase gearbeitet und gelernt, wie wichtig klare Absprachen und sauberer Code im Team sind.",
       "duration": "5 Wochen"
     },
     "pollo": {
       "description": "Jump-and-Run-Spiel mit objektorientiertem Ansatz. Hilf Pepe, Münzen und Tabasco-Salsa zu finden, um gegen das verrückte Huhn zu kämpfen.",
       "imageAlt": "Screenshot von El Pollo Loco",
-      "implementation": "Kurzer Text, der deine Rolle oder den Arbeitsablauf in diesem Projekt beschreibt. Zeig Recruitern, wie du selbstständig oder im Team strukturiert arbeitest.",
+      "implementation": "In drei Wochen allein mit reinem JavaScript und dem HTML5-Canvas entwickelt, ohne Framework oder Game-Engine. Ich habe eine Klassenstruktur geplant, in der alle Spielobjekte von gemeinsamen Basisklassen erben, und dann Schritt für Schritt Physik, Kollisionserkennung, Sound und Touch-Steuerung ergänzt. Dabei habe ich gelernt, größeren Code sauber zu strukturieren und in Objekten zu denken.",
       "duration": "3 Wochen"
     }
   },

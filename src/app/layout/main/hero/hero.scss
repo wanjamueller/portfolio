@@ -46,7 +46,7 @@
     .swap {
       display: inline-grid; // both texts share one cell, stacked
       overflow: hidden; // hides the text that's slid out
-      max-width: 96px;
+      max-width: var(--w-default, 96px); // width of the default text, measured in hero.ts
       transition: max-width 0.3s ease;
 
       span {
@@ -84,7 +84,7 @@
       }
 
       .swap {
-        max-width: 172px; // ≈ width of "Hi. I'm Wanja Mueller"
+        max-width: var(--w-hover, 172px); // width of the hover text, measured in hero.ts
 
         .swap__default {
           opacity: 0;
@@ -142,6 +142,19 @@
     background: none;
     @include button;
     @include orangeButton; // hover now beats the base: (0,5,0) vs (0,4,0)
+
+    // grows or shrinks smoothly when the text changes (language switch)
+    .touch__box {
+      display: inline-grid;
+      overflow: hidden;
+      max-width: var(--w-text, none); // width of the text, measured in hero.ts
+      transition: max-width 0.3s ease;
+      vertical-align: bottom;
+    }
+
+    .touch__text {
+      white-space: nowrap;
+    }
   }
 
   // ---------- Polaroid ----------

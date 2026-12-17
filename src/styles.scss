@@ -3,6 +3,10 @@
 @use '../public/assets/styles/base/standard';
 @use '@angular/cdk' as cdk;
 
+:root {
+  color-scheme: light only; // our design has its own dark sections, Safari must not darken it
+}
+
 // CDK overlay styles: needed by the privacy dialog (backdrop, centring, scroll lock)
 @include cdk.overlay();
 
