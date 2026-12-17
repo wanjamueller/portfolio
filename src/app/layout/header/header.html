@@ -14,7 +14,7 @@
     (click)="toggleMenu()"
     [attr.aria-expanded]="menuOpen()"
     aria-controls="mobile-menu"
-    [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+    [attr.aria-label]="(menuOpen() ? 'header.closeMenu' : 'header.openMenu') | translate"
   >
     <svg class="icon icon--menu"><use href="assets/icons/icons.svg#menu"></use></svg>
     <svg class="icon icon--menu-hover"><use href="assets/icons/icons.svg#menu-hover"></use></svg>

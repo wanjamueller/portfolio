@@ -2,7 +2,7 @@
   <div class="hero-content">
     <div class="hero-main">
       <figure class="photo">
-        <img class="photo__pic" src="./assets/img/polaroid.jpg" alt="Portrait of Wanja Mueller" />
+        <img class="photo__pic" src="./assets/img/polaroid.jpg" [alt]="'hero.portraitAlt' | translate" />
         <img class="photo__frame" src="./assets/img/03_stickers/polaroid-frame.webp" alt="" />
         <figcaption>
           Wanja
@@ -15,8 +15,8 @@
       <a routerLink="/" fragment="about" class="hello"
         ><img class="hello-icon" src="./assets/img/icons/waving_hand.svg" alt="" />
         <span class="swap">
-          <span class="swap__default">Hello World</span>
-          <span class="swap__hover" aria-hidden="true">Hi. I'm Wanja Mueller</span>
+          <span class="swap__default">{{ 'hero.hello' | translate }}</span>
+          <span class="swap__hover" aria-hidden="true">{{ 'hero.helloHover' | translate }}</span>
         </span></a
       >
       <div class="hero-text">
@@ -49,7 +49,7 @@
           </p>
         </div>
       </div>
-      <a routerLink="/" fragment="contact" class="touch">Get in Touch</a>
+      <a routerLink="/" fragment="contact" class="touch">{{ 'hero.getInTouch' | translate }}</a>
     </div>
     <div class="social">
       <div class="linkedin social-icon">

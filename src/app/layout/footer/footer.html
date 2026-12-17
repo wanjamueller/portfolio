@@ -2,12 +2,12 @@
   <section class="footer-content">
     <div class="credits">
       <div>
-        <a routerLink="/" fragment="hero" class="logo" aria-label="Back to top"></a>
+        <a routerLink="/" fragment="hero" class="logo" [attr.aria-label]="'footer.backToTop' | translate"></a>
       </div>
       <div class="copyrights">
         <p><span class="blend">© Wanja Mueller 2026</span></p>
         <a routerLink="/imprint">
-          <span class="blend">Legal Notice</span>
+          <span class="blend">{{ 'footer.legalNotice' | translate }}</span>
           <img
             class="brush-mark"
             src="./assets/img/00_hand-drawn-lines/03_portfolio/underline.webp"
